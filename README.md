@@ -34,10 +34,9 @@ replace:
 | `(616) 555-0142` and `+16165550142` | header, footer, contact, JSON-LD, **meta/OG descriptions**, and a **hard-coded string in the contact page's inline JS** |
 | `office@groundedbrickandstone.com` | footer, contact, JSON-LD |
 | `2214 Buchanan Ave SW`, `49507` | footer, contact, JSON-LD |
-| `2102-198744` (license) | footer, about, home figures |
+| `2102-198744` (license) | footer, about, home proof bar |
 | `www.groundedbrickandstone.com` | canonical, OG and JSON-LD URLs |
 | Crew names, neighborhood list, testimonial | about, home |
-| `Buchanan Ave SW` **without the house number** | home, section 01 |
 | `Marcus` on its own | contact hero |
 
 The neighborhood list on **About** is real West Michigan localities — swap it
@@ -97,43 +96,58 @@ These were authored for the project and need no replacement:
   the preferred font is missing. Convert to outlines if you want it exact.
 - `logo-mark.svg` — the arch-and-trowel mark alone, 200×200.
 - `favicon-512.png` — the mark on a dark rounded tile.
-- `texture-brick.png` — 600×600 seamless running bond, used once site-wide at
-  5% opacity behind the dark band on **Contact**.
+- `texture-brick.png` — 600×600 seamless running bond, used at 5% opacity
+  behind the dark stats band.
 - `icons/` — six 2px line icons (trowel, level, chimney, stone, brick, arch)
-  used as section annotations on **Services**. They carry an explicit
-  `#6B6560` stroke because they are referenced via `<img>`, where
-  `currentColor` cannot reach them.
+  used as service badges on **Services**. They carry an explicit `#6B6560`
+  stroke because they are referenced via `<img>`, where `currentColor` cannot
+  reach them. The UI icons (shield, check, phone, clock, award, star, pin,
+  alert, document) are inlined as SVG in the markup so they inherit `color`.
 
 ---
 
 ## Design system
 
-Laid out as an architect's elevation sheet: a 1240px sheet with an 18% left
-margin column that stays empty except for section numbers and small-caps
-labels, full-bleed 1px hairlines between sections, and content justified
-against that structural left edge rather than centered.
+Warm, confident and conversion-led. A 1200px content column on a warm off-white
+field, alternating with a sand tone to separate sections, punctuated by two
+dark full-bleed bands (stats and the estimate CTA). Cards carry a hairline
+border and a soft shadow that lifts on hover; headlines are large serif, body
+is a neutral sans.
 
-- **Palette** — `#FAF8F5` paper, `#1C1917` ink, `#6B6560` mortar (secondary
-  text and rules), `#8B3A2B` fired brick. Brick is reserved for content links
-  plus one accent element per page: the pull-quote rule on Home, an accented
-  section number on Services / Our Work / About, and the submit control on
-  Contact. Navigation and footer links stay mortar and ink so the accent keeps
-  its weight.
+- **Palette** — `#FBF9F6` paper, `#F4EEE5` sand, `#FFFFFF` card, `#1A1714` ink,
+  `#4A443E` body slate, `#6E6862` mortar, `#9C3B26` brick (primary action),
+  `#7C2C1B` brick-deep (hover), `#C2703F` ember (icons and accents on dark).
 - **Type** — an old-style serif stack for headings (Iowan Old Style → Sitka →
-  Charter → Palatino → Georgia), a neutral system sans for body and labels.
-  System stacks only, so there are no font files to load.
-- **Motion** — 400ms/12px fade-and-rise on section entry via
-  `IntersectionObserver`, and a header that condenses past 40px of scroll.
-  Under `prefers-reduced-motion` the reveal is disabled outright and the
-  header's transition is removed (it still condenses, just instantly). With
+  Charter → Palatino → Georgia), a neutral system sans for body and UI. System
+  stacks only, so there are no font files to load.
+- **Buttons** — 56px tall, 6px radius. Solid brick for the primary action,
+  outlined for secondary, white on dark bands. Every page carries at least two
+  paths to conversion above the fold.
+- **Motion** — 500ms/16px fade-and-rise on section entry via
+  `IntersectionObserver`, a header that condenses past 40px of scroll, and
+  subtle card lift and image zoom on hover. Under `prefers-reduced-motion`
+  every transform is dropped and the reveal is disabled outright. With
   JavaScript off, everything renders visible.
 - **Print** — a `@media print` block forces revealed content visible (otherwise
-  anything not yet scrolled past prints blank), flattens the dark bands to ink
-  on white (Chrome drops backgrounds by default, which would print white on
-  white), and unsticks the header.
+  anything not yet scrolled past prints blank), flattens the hero and dark
+  bands to ink on white (Chrome drops backgrounds by default, which would print
+  white on white), opens every FAQ answer, and hides the sticky call bar.
 
-The left margin column collapses below 900px and section numbers move inline
-above their labels.
+### Conversion architecture
+
+Home runs: hero (headline, dual CTA, four trust signals) → proof bar
+(license, warranty, fixed price, emergency response) → six service cards →
+four value propositions → four-step process → stats band → three featured
+projects → three testimonials → FAQ → estimate CTA. Services, Our Work and
+About each repeat the proof bar and close on the same CTA. Contact leads with
+the form and the phone side by side.
+
+Below 880px the nav drops to its own row, and a sticky call bar pins **Call
+now** and **Free estimate** to the bottom of the viewport on every page.
+
+The FAQ is native `<details>`/`<summary>` — it needs no JavaScript, is keyboard
+operable by default, and is mirrored into `FAQPage` JSON-LD on Home and
+Contact.
 
 ---
 
@@ -147,16 +161,20 @@ Chromium, at 375 / 768 / 1440:
 - `<picture>` swaps `hero-mobile.jpg` below 768px (confirmed at the 767/768
   boundary)
 - LocalBusiness JSON-LD with a six-service `hasOfferCatalog` parses on all five
-  pages; OG tags and canonical unique per page, favicons present (the same
-  icon files on every page, by design)
-- every non-inline tap target meets the WCAG 2.2 24x24 minimum at 375px, and
-  all rendered text meets WCAG AA contrast
+  pages, plus a six-question `FAQPage` block on Home and Contact; OG tags and
+  canonical unique per page
+- all non-hero text meets WCAG AA contrast. Hero text is checked separately
+  against a **pure white** stand-in photo — the worst case a real jobsite photo
+  could present — and all 27 hero text elements still pass at all three widths
+- every non-inline tap target meets the WCAG 2.2 24x24 minimum at 375px
+  (service cards use a stretched-link overlay, so the whole card is the target)
 - lightbox marks the header, main and footer `inert` while open, so focus and
   screen-reader navigation stay inside it
-- print output checked: no blank sections, no white-on-white bands
+- print output checked on all five pages: no blank sections, no white-on-white
+  bands, no hidden FAQ answers
 - gallery filter, lightbox (click / arrow keys / Escape / focus return,
-  including filtering the gallery while it is open), service-row hover and
-  keyboard expansion, and form validation all behave
+  including filtering the gallery while it is open), FAQ accordion by mouse and
+  keyboard, stretched card links, sticky call bar and form validation all behave
 
 ---
 
@@ -189,9 +207,10 @@ stand-ins; do not run it after the real images are in place.
   When the real photography lands, generate 800/1200/1600px derivatives and add
   `srcset` + `sizes` to the gallery and service images. The hero already art-
   directs correctly via `<picture>`.
-- **`assets/cta-band.jpg` sits at 26% opacity behind the estimate band** on
-  Home, Our Work and About. The stand-in is near-black so it reads as nothing.
-  Re-check text contrast once a real photograph is in that slot.
+- **`assets/cta-band.jpg` sits at 30% opacity behind the estimate CTA**, under
+  a further left-to-right scrim. The stand-in is near-black so it reads as
+  nothing. Re-check text contrast once a real photograph is in that slot — the
+  hero scrim was tuned against a pure-white worst case, this band was not.
 - **Media queries are `max-width`, not `min-width`.** Sizing is fluid via
   `clamp()` throughout and the layout is verified at 375/768/1440, but the
   breakpoint architecture is desktop-first rather than mobile-first.
