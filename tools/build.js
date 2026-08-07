@@ -843,6 +843,19 @@ function jsonld(pageUrl, opts) {
 
 function head(o) {
   const url = BIZ.site + '/' + (o.file === 'index.html' ? '' : o.file);
+  if (o.noindex) {
+    return `<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${h(o.title)}</title>
+<meta name="description" content="${h(o.desc)}">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="assets/favicon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon-512.png">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<script>document.documentElement.className+=" js";</script>
+<style>${CSS}</style>`;
+  }
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${h(o.title)}</title>
@@ -1805,6 +1818,40 @@ ${PROOFBAR}
 
 ${FAQ_BLOCK}`;
 
+const notFoundBody = `  <section class="sec" style="padding-block:clamp(84px,12vw,180px)">
+    <div class="sheet">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">Error 404</p>
+        <h1 class="h2" style="margin-top:22px">That page is not here.</h1>
+        <p class="lead">The link may be out of date, or we may have moved something. Everything below will get you where you were going &mdash; or call the shop and we will point you at it.</p>
+        <div class="btn-row" style="margin-top:36px">
+          <a class="btn btn-primary btn-lg" href="contact.html">Get my free estimate ${ICON.check}</a>
+          <a class="btn btn-ghost btn-lg" href="tel:${BIZ.telHref}">${ICON.phone} ${BIZ.tel}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-sand" aria-labelledby="nf-h">
+    <div class="sheet">
+      <div class="sec-head">
+        <p class="eyebrow">Where you might be headed</p>
+        <h2 class="h2" id="nf-h">Our six trades</h2>
+      </div>
+      <div class="grid-3">
+${SERVICES.map((s) => `        <article class="card">
+          <div class="card-body">
+            <h3 class="h3"><a href="services.html#${s.id}">${s.name}</a></h3>
+            <p>${s.short}</p>
+          </div>
+        </article>`).join('\n')}
+      </div>
+      <p style="margin-top:44px">
+        <a class="arrowlink" href="index.html">Back to the home page <span class="arw" aria-hidden="true">&rarr;</span></a>
+      </p>
+    </div>
+  </section>`;
+
 /* ------------------------------------------------------------------ emit */
 const PAGES = [
   {
@@ -1851,6 +1898,12 @@ const PAGES = [
     ogAlt: 'A dark brick wall.',
     body: contactBody, script: contactScript,
   },
+  {
+    file: '404.html', active: '', noindex: true,
+    title: 'Page not found | ' + BIZ.name,
+    desc: 'That page could not be found. Browse our masonry services or call ' + BIZ.tel + '.',
+    body: notFoundBody,
+  },
 ];
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -1859,3 +1912,32 @@ PAGES.forEach((p) => {
   fs.writeFileSync(path.join(OUT, p.file), html);
   console.log('wrote', p.file, (html.length / 1024).toFixed(1) + ' KB');
 });
+
+const today = new Date().toISOString().slice(0, 10);
+const indexable = PAGES.filter((p) => !p.noindex);
+
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  indexable.map((p) => {
+    const loc = BIZ.site + '/' + (p.file === 'index.html' ? '' : p.file);
+    const priority = p.file === 'index.html' ? '1.0'
+      : (p.file === 'contact.html' || p.file === 'services.html') ? '0.9' : '0.8';
+    return '  <url>\n' +
+      '    <loc>' + loc + '</loc>\n' +
+      '    <lastmod>' + today + '</lastmod>\n' +
+      '    <changefreq>monthly</changefreq>\n' +
+      '    <priority>' + priority + '</priority>\n' +
+      '  </url>';
+  }).join('\n') + '\n</urlset>\n');
+console.log('wrote sitemap.xml', indexable.length, 'urls');
+
+fs.writeFileSync(path.join(OUT, 'robots.txt'),
+  'User-agent: *\n' +
+  'Allow: /\n' +
+  '\n' +
+  '# Build tooling is not content.\n' +
+  'Disallow: /tools/\n' +
+  '\n' +
+  'Sitemap: ' + BIZ.site + '/sitemap.xml\n');
+console.log('wrote robots.txt');

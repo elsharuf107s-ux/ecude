@@ -12,6 +12,14 @@ runtime. Assets live in `./assets` and are referenced by relative path.
 | Our Work | `work.html` |
 | About | `about.html` |
 | Contact | `contact.html` |
+| Not found | `404.html` |
+
+Plus `sitemap.xml` and `robots.txt`, both generated. The 404 is `noindex,follow`
+and carries no canonical, no OG tags and no structured data — deliberately, so
+it never competes in search or advertises itself when shared. Point your host's
+error page at it (Netlify and GitHub Pages pick up `404.html` automatically;
+for Apache add `ErrorDocument 404 /404.html`, for nginx `error_page 404
+/404.html`).
 
 Open `index.html` directly in a browser, or serve the folder with any static
 host (`npx http-server .`, GitHub Pages, S3, Netlify — all work as-is).
@@ -35,7 +43,7 @@ replace:
 | `office@groundedbrickandstone.com` | footer, contact, JSON-LD |
 | `2214 Buchanan Ave SW`, `49507` | footer, contact, JSON-LD |
 | `2102-198744` (license) | footer, about, home proof bar |
-| `www.groundedbrickandstone.com` | canonical, OG and JSON-LD URLs |
+| `www.groundedbrickandstone.com` | canonical, OG and JSON-LD URLs, **and both `sitemap.xml` and `robots.txt`** |
 | Crew names, neighborhood list, testimonial | about, home |
 | `Marcus` on its own | contact hero |
 
@@ -190,6 +198,11 @@ Chromium, at 375 / 768 / 1440:
 - every inline icon carries explicit `width`/`height`, so none can stretch to
   fill a flex parent (this had put a 94px phone glyph in the footer and a 145px
   check on the contact submit button)
+- no horizontal overflow and no clipped button text swept across
+  320 / 360 / 375 / 414 / 768 / 1440
+- `sitemap.xml` is well-formed, lists the five indexable pages and excludes the
+  404; `robots.txt` allows the site and points at the sitemap
+- `tools/` regenerates all eight files byte-identically
 
 ---
 
