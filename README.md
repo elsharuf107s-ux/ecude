@@ -108,26 +108,33 @@ These were authored for the project and need no replacement:
 
 ## Design system
 
-Warm, confident and conversion-led. A 1200px content column on a warm off-white
-field, alternating with a sand tone to separate sections, punctuated by two
-dark full-bleed bands (stats and the estimate CTA). Cards carry a hairline
-border and a soft shadow that lifts on hover; headlines are large serif, body
-is a neutral sans.
+Restrained and material. A 1200px column on warm cream, alternating with a
+sand tone, punctuated by two deep espresso full-bleed bands (stats and the
+estimate CTA). Space does most of the work: sections run 78–164px of vertical
+padding. Separation is by hairline rather than elevation — shadows are barely
+there and lift only on hover.
 
-- **Palette** — `#FBF9F6` paper, `#F4EEE5` sand, `#FFFFFF` card, `#1A1714` ink,
-  `#4A443E` body slate, `#6E6862` mortar, `#9C3B26` brick (primary action),
-  `#7C2C1B` brick-deep (hover), `#C2703F` ember (icons and accents on dark).
-- **Type** — an old-style serif stack for headings (Iowan Old Style → Sitka →
-  Charter → Palatino → Georgia), a neutral system sans for body and UI. System
-  stacks only, so there are no font files to load.
-- **Buttons** — 56px tall, 6px radius. Solid brick for the primary action,
-  outlined for secondary, white on dark bands. Every page carries at least two
-  paths to conversion above the fold.
-- **Motion** — 500ms/16px fade-and-rise on section entry via
-  `IntersectionObserver`, a header that condenses past 40px of scroll, and
-  subtle card lift and image zoom on hover. Under `prefers-reduced-motion`
-  every transform is dropped and the reveal is disabled outright. With
-  JavaScript off, everything renders visible.
+- **Palette** — `#FAF7F2` cream, `#F1EADF` sand, `#FFFDFA` card, `#171310`
+  espresso ink, `#46403A` body slate, `#6B645C` mortar, `#8A3623` brick
+  (primary action), `#6B2617` brick-deep (hover), and `#B08D57` brass as the
+  luxury accent.
+  **Brass is decorative only** — hairline rules, icons on dark, unit suffixes.
+  It sits at 2.8:1 on cream, so it must never be small text on a light ground.
+  `--brass-text` (`#8A6A3A`, 4.6:1) exists for the one place brass reads as
+  type: the step numerals.
+- **Type** — an old-style serif for headings (Iowan Old Style → Sitka → Charter
+  → Palatino → Georgia) at a wider scale and tighter tracking, a neutral system
+  sans for body and UI. Micro-labels are 11px uppercase at 0.14–0.24em, each
+  preceded by a short brass rule. System stacks only, no font files to load.
+- **Buttons** — 60px tall, 3px radius, 13px uppercase at 0.14em tracking.
+  Solid brick for the primary action, hairline outline for secondary, white on
+  dark bands. Every page carries at least two paths to conversion above the
+  fold.
+- **Motion** — everything eases on `cubic-bezier(.16, 1, .3, 1)`. Sections
+  fade-and-rise 22px over 950ms; grid children stagger 90ms apart; card images
+  drift to 1.06 over 1.1s. Under `prefers-reduced-motion` every transform and
+  stagger delay is dropped and the reveal is disabled outright. With JavaScript
+  off, everything renders visible.
 - **Print** — a `@media print` block forces revealed content visible (otherwise
   anything not yet scrolled past prints blank), flattens the hero and dark
   bands to ink on white (Chrome drops backgrounds by default, which would print
@@ -163,7 +170,8 @@ Chromium, at 375 / 768 / 1440:
 - LocalBusiness JSON-LD with a six-service `hasOfferCatalog` parses on all five
   pages, plus a six-question `FAQPage` block on Home and Contact; OG tags and
   canonical unique per page
-- all non-hero text meets WCAG AA contrast. Hero text is checked separately
+- all non-hero text meets WCAG AA contrast, including every brass element.
+  Hero text is checked separately
   against a **pure white** stand-in photo — the worst case a real jobsite photo
   could present — and all 27 hero text elements still pass at all three widths
 - every non-inline tap target meets the WCAG 2.2 24x24 minimum at 375px
@@ -175,6 +183,9 @@ Chromium, at 375 / 768 / 1440:
 - gallery filter, lightbox (click / arrow keys / Escape / focus return,
   including filtering the gallery while it is open), FAQ accordion by mouse and
   keyboard, stretched card links, sticky call bar and form validation all behave
+- every inline icon carries explicit `width`/`height`, so none can stretch to
+  fill a flex parent (this had put a 94px phone glyph in the footer and a 145px
+  check on the contact submit button)
 
 ---
 
