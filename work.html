@@ -100,22 +100,36 @@ strong{color:var(--ink);font-weight:600}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;
-  min-height:60px;padding:0 clamp(28px,3vw,42px);border-radius:var(--r);
-  font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  min-height:64px;padding:0 clamp(32px,3.4vw,48px);border-radius:var(--r);
+  font-family:var(--sans);font-size:14.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
   text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;
   transition:background .45s var(--ease),color .45s var(--ease),box-shadow .45s var(--ease),
     transform .45s var(--ease),border-color .45s var(--ease)}
-.btn:hover{transform:translateY(-1px)}
-.btn svg{flex:none;width:17px;height:17px}
-.btn-primary{background:var(--brick);color:#fff;box-shadow:var(--sh-sm)}
-.btn-primary:hover{background:var(--brick-deep);color:#fff;box-shadow:var(--sh-md)}
-.btn-ghost{background:transparent;color:var(--ink);border-color:rgba(23,19,16,.28)}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{flex:none;width:18px;height:18px}
+.btn-primary{background:var(--brick);color:#fff;
+  box-shadow:0 2px 6px rgba(107,38,23,.22),0 10px 26px rgba(107,38,23,.24)}
+.btn-primary:hover{background:var(--brick-deep);color:#fff;
+  box-shadow:0 4px 10px rgba(107,38,23,.26),0 16px 40px rgba(107,38,23,.3)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:rgba(23,19,16,.34);border-width:1.5px}
 .btn-ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn-light{background:#fff;color:var(--ink);box-shadow:var(--sh-sm)}
-.btn-light:hover{background:#fff;color:var(--brick);box-shadow:var(--sh-md)}
+.btn-light{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.16),0 12px 30px rgba(0,0,0,.2)}
+.btn-light:hover{background:#fff;color:var(--brick);box-shadow:0 4px 12px rgba(0,0,0,.2),0 18px 44px rgba(0,0,0,.26)}
 .btn-onDark{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
 .btn-onDark:hover{background:#fff;color:var(--ink);border-color:#fff}
-.btn-sm{min-height:50px;font-size:12px;letter-spacing:.13em;padding:0 26px}
+.btn-sm{min-height:52px;font-size:12.5px;letter-spacing:.1em;padding:0 26px}
+.btn-lg{min-height:74px;font-size:16px;letter-spacing:.09em;padding:0 clamp(36px,4vw,58px)}
+.btn-lg svg{width:20px;height:20px}
+/* the big CTAs must never outgrow a narrow viewport */
+@media (max-width:520px){
+  .btn{font-size:13.5px;padding:0 24px}
+  .btn-lg{min-height:66px;font-size:14.5px;letter-spacing:.07em;padding:0 24px}
+  .btn-lg svg{width:18px;height:18px}
+}
+@media (max-width:400px){
+  .btn{white-space:normal;text-align:center;padding:14px 18px;line-height:1.35}
+  .btn-lg{padding:16px 18px}
+}
 .btn-row{display:flex;flex-wrap:wrap;gap:16px}
 .arrowlink{display:inline-flex;align-items:center;gap:.7em;font-weight:600;font-size:12px;
   letter-spacing:.14em;text-transform:uppercase;color:var(--brick);text-decoration:none;padding-block:8px}
@@ -177,7 +191,7 @@ strong{color:var(--ink);font-weight:600}
 .hero .eyebrow::before{background:var(--brass)}
 .hero-sub{margin-top:26px;font-size:clamp(1.06rem,1.55vw,1.28rem);line-height:1.7;
   color:rgba(255,255,255,.92);max-width:46ch;text-shadow:0 1px 16px rgba(0,0,0,.4)}
-.hero .btn-row{margin-top:clamp(34px,4vw,50px)}
+.hero .btn-row{margin-top:clamp(36px,4.2vw,54px);gap:18px}
 .hero-page{min-height:min(52vh,440px)}
 .hero-page h1{max-width:22ch}
 .trust-strip{margin-top:clamp(38px,4.6vw,58px);padding-top:32px;
@@ -315,8 +329,9 @@ strong{color:var(--ink);font-weight:600}
 .cta-eyebrow::before{background:var(--brass)}
 .cta .lead{color:rgba(255,255,255,.85)}
 .cta-in{max-width:720px}
-.cta-note{margin-top:28px;padding-top:24px;border-top:1px solid rgba(176,141,87,.3);
-  font-size:12.5px;letter-spacing:.08em;color:rgba(255,255,255,.72)}
+.cta-note{margin-top:34px;padding-top:26px;border-top:1px solid rgba(176,141,87,.3);
+  font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.78)}
+.cta-note a{border-bottom:1px solid rgba(176,141,87,.6);padding-bottom:2px}
 .cta-note a{color:#fff;font-weight:600}
 
 /* ---------- service detail sections ---------- */
@@ -871,8 +886,8 @@ strong{color:var(--ink);font-weight:600}
         <h2 class="h2" id="cta-h" style="margin-top:14px">Want yours on this page next season?</h2>
         <p class="lead" style="margin-top:20px">Send a couple of photos of what the wall is doing. We will tell you whether it is a repair or a rebuild, and what it costs, in writing.</p>
         <div class="btn-row" style="margin-top:32px">
-          <a class="btn btn-primary" href="contact.html">Get my free estimate <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.8 12.4 4.6 4.6 9.8-10.2"/></svg></a>
-          <a class="btn btn-onDark" href="tel:+16165550142"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.3 3.4h3.2l1.6 4-2 1.3a10.9 10.9 0 0 0 5.4 5.4l1.3-2 4 1.6v3.2a1.8 1.8 0 0 1-2 1.8C11.4 18.1 5.4 12.1 4.5 5.4a1.8 1.8 0 0 1 1.8-2Z"/></svg> (616) 555-0142</a>
+          <a class="btn btn-primary btn-lg" href="contact.html">Get my free estimate <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.8 12.4 4.6 4.6 9.8-10.2"/></svg></a>
+          <a class="btn btn-onDark btn-lg" href="tel:+16165550142"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.3 3.4h3.2l1.6 4-2 1.3a10.9 10.9 0 0 0 5.4 5.4l1.3-2 4 1.6v3.2a1.8 1.8 0 0 1-2 1.8C11.4 18.1 5.4 12.1 4.5 5.4a1.8 1.8 0 0 1 1.8-2Z"/></svg> (616) 555-0142</a>
         </div>
         <p class="cta-note">Most estimates booked within two business days &middot; Monday&ndash;Friday, 7&ndash;5 &middot; <a href="work.html">See recent work</a></p>
       </div>

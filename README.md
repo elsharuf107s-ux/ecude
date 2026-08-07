@@ -126,10 +126,14 @@ there and lift only on hover.
   → Palatino → Georgia) at a wider scale and tighter tracking, a neutral system
   sans for body and UI. Micro-labels are 11px uppercase at 0.14–0.24em, each
   preceded by a short brass rule. System stacks only, no font files to load.
-- **Buttons** — 60px tall, 3px radius, 13px uppercase at 0.14em tracking.
-  Solid brick for the primary action, hairline outline for secondary, white on
-  dark bands. Every page carries at least two paths to conversion above the
-  fold.
+- **Buttons** — 64px tall, 3px radius, 14.5px uppercase at 0.1em tracking and
+  700 weight. Solid brick for the primary action carrying a warm brick-toned
+  shadow so it reads as the loudest thing on the page; hairline outline for
+  secondary; white on dark bands. A `.btn-lg` variant (74px, 16px) is used at
+  the three decisive moments — the hero, the closing CTA on every page, and the
+  contact form's submit — so the call to action stays emphatic without the rest
+  of the page raising its voice. Below 520px both sizes step down, and below
+  400px they are allowed to wrap rather than overflow.
 - **Motion** — everything eases on `cubic-bezier(.16, 1, .3, 1)`. Sections
   fade-and-rise 22px over 950ms; grid children stagger 90ms apart; card images
   drift to 1.06 over 1.1s. Under `prefers-reduced-motion` every transform and
