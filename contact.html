@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact &amp; Estimates — Grounded Brick &amp; Stone</title>
-<meta name="description" content="Call (616) 555-0142 or send photos for a free masonry estimate in Grand Rapids, MI. Shop hours, service area, and our emergency chimney and structural line.">
+<meta name="description" content="Call (616) 555-0142 or send photos for a free masonry estimate in Grand Rapids, MI. Shop hours, service area, and what counts as an emergency chimney or structural call.">
 <link rel="canonical" href="https://www.groundedbrickandstone.com/contact.html">
 <meta name="theme-color" content="#FAF8F5">
 <link rel="icon" href="assets/favicon-512.png" sizes="512x512" type="image/png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grounded Brick &amp; Stone">
 <meta property="og:title" content="Contact &amp; Estimates — Grounded Brick &amp; Stone">
-<meta property="og:description" content="Call (616) 555-0142 or send photos for a free masonry estimate in Grand Rapids, MI. Shop hours, service area, and our emergency chimney and structural line.">
+<meta property="og:description" content="Call (616) 555-0142 or send photos for a free masonry estimate in Grand Rapids, MI. Shop hours, service area, and what counts as an emergency chimney or structural call.">
 <meta property="og:url" content="https://www.groundedbrickandstone.com/contact.html">
 <meta property="og:image" content="https://www.groundedbrickandstone.com/assets/cta-band.jpg">
 <meta property="og:image:alt" content="A dark brick wall.">
@@ -25,8 +25,8 @@
   --ink:#1C1917;
   --mortar:#6B6560;
   --brick:#8B3A2B;
-  --rule:rgba(107,101,96,.55);
-  --rule-soft:rgba(107,101,96,.28);
+  --rule:rgba(107,101,96,.8);
+  --rule-soft:rgba(107,101,96,.34);
   --rule-dark:rgba(250,248,245,.24);
   --serif:"Iowan Old Style","Sitka Text",Charter,"Bitstream Charter","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"Noto Sans",sans-serif;
@@ -34,9 +34,10 @@
   --padx:clamp(20px,5vw,48px);
   --gut:clamp(24px,4vw,64px);
   --secy:clamp(76px,11vw,180px);
+  --scrollpad:96px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--scrollpad)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
   margin:0;background:var(--paper);color:var(--ink);
@@ -47,6 +48,7 @@ img,svg,picture{display:block;max-width:100%}
 img{height:auto;background:#EDE8E1}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:-.018em;margin:0;line-height:1.08}
 p{margin:0}
+figure,blockquote,dl,dd,fieldset{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 a{color:var(--brick);text-decoration-thickness:1px;text-underline-offset:.24em}
 a:hover{text-decoration-thickness:1px;color:var(--ink)}
@@ -60,6 +62,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
 .grid>.margin-col{grid-column:1}
 .measure{max-width:62ch}
 .sec{padding-block:var(--secy)}
+@media (min-width:1024px){:root{--secy:clamp(140px,11vw,180px)}}
 .sec-tight{padding-block:clamp(56px,7vw,110px)}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:var(--padx);top:10px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 16px}
@@ -127,12 +130,13 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
 .textlink:hover .arw{transform:translateX(7px)}
 .dark .textlink{color:var(--paper);border-bottom-color:rgba(250,248,245,.5)}
 .dark .textlink:hover{border-bottom-color:var(--paper)}
-.smalllink{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mortar);text-decoration:none;
+.smalllink{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brick);text-decoration:none;
   display:inline-flex;gap:.7em;align-items:center;padding-block:7px}
 .smalllink:hover{color:var(--ink)}
 
 /* ---------- hero ---------- */
-.hero-img img{width:100%}
+.hero-img img{width:100%;aspect-ratio:12/7}
+@media (max-width:767px){.hero-img img{aspect-ratio:3/4}}
 .hero-cap{padding-top:clamp(34px,5vw,64px);padding-bottom:clamp(50px,8vw,110px)}
 .hero-cap .display{margin-bottom:clamp(20px,2.6vw,30px)}
 
@@ -146,12 +150,17 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
 .svc-arw{color:var(--mortar);transition:transform .28s ease;font-size:1.1rem}
 .svc-detail{grid-column:2;display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;
   transition:grid-template-rows .34s ease,opacity .34s ease,margin-top .34s ease}
-.svc-detail>span{overflow:hidden;font-size:15px;line-height:1.6;color:var(--mortar);max-width:60ch;display:block}
-.svc-link:hover,.svc-link:focus-visible{color:var(--ink)}
-.svc-link:hover .svc-detail,.svc-link:focus-visible .svc-detail{grid-template-rows:1fr;opacity:1;margin-top:11px}
+.svc-detail>span{overflow:hidden;visibility:hidden;font-size:15px;line-height:1.6;color:var(--mortar);max-width:60ch;display:block}
+.svc-link:hover{color:var(--ink)}
+.svc-link:focus-visible{color:var(--ink)}
+.svc-link:hover .svc-detail{grid-template-rows:1fr;opacity:1;margin-top:11px}
+.svc-link:focus-visible .svc-detail{grid-template-rows:1fr;opacity:1;margin-top:11px}
+.svc-link:hover .svc-detail>span{visibility:visible}
+.svc-link:focus-visible .svc-detail>span{visibility:visible}
 .svc-link:hover .svc-arw{transform:translateX(7px);color:var(--brick)}
 @media (hover:none){
   .svc-detail{grid-template-rows:1fr;opacity:1;margin-top:11px}
+  .svc-detail>span{visibility:visible}
 }
 @media (prefers-reduced-motion:reduce){
   .svc-detail{transition:none}
@@ -192,12 +201,13 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
   opacity:.05;pointer-events:none}
 .cta-band::before{content:"";position:absolute;inset:0;z-index:-1;
   background-image:url("assets/cta-band.jpg");background-size:cover;background-position:center;
-  opacity:.34;pointer-events:none}
+  opacity:.26;pointer-events:none}
 
 /* ---------- services page ---------- */
 .svc-sec{min-height:100vh;display:flex;align-items:center;padding-block:var(--secy)}
 .svc-sec>.sheet{width:100%}
-.svc-pair{display:grid;grid-template-columns:1.12fr 1fr;column-gap:var(--gut);align-items:start}
+.svc-pair{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:var(--gut);align-items:start}
 .svc-fig{margin-inline-start:calc(-1 * var(--padx))}
 .svc-pair.is-flip .svc-fig{margin-inline-start:0;margin-inline-end:calc(-1 * var(--padx))}
 .svc-pair.is-flip .svc-fig{order:2}
@@ -231,6 +241,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
 .lb{position:fixed;inset:0;z-index:120;background:var(--ink);display:none;
   grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(14px,2vw,26px);gap:clamp(10px,1.6vw,18px)}
 .lb.is-open{display:grid}
+.lb[hidden]{display:none!important}
 .lb-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--paper)}
 .lb-bar p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,248,245,.7)}
 .lb-stage{display:grid;place-items:center;min-height:0;min-width:0;overflow:hidden}
@@ -258,6 +269,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
   .crew img{max-width:180px}
 }
 .areas{columns:2;column-gap:var(--gut);max-width:640px}
+@media (max-width:430px){.areas{columns:1}}
 .areas li{padding-block:9px;border-bottom:1px solid var(--rule-soft);break-inside:avoid;font-size:15px}
 .deflist{border-top:1px solid var(--rule-soft)}
 .deflist>div{display:grid;grid-template-columns:minmax(150px,26%) 1fr;column-gap:var(--gut);
@@ -291,11 +303,15 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
   font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.7rem);padding:0 0 7px;cursor:pointer;
   display:inline-flex;gap:.6em;align-items:baseline}
 .submit:hover{color:var(--ink);border-bottom-color:var(--ink)}
-.form-status{margin-top:26px;font-size:15px;border-left:1px solid var(--brick);padding-left:18px;display:none}
-.form-status.is-shown{display:block}
+.form-status{margin-top:26px;font-size:15px;border-left:1px solid var(--brick);padding-left:18px}
+.form-status:empty{margin:0;padding:0;border:0}
 .err{color:var(--brick);font-size:13px;margin-top:8px;display:none}
 .err.is-shown{display:block}
-.map-embed{border:1px solid var(--rule);aspect-ratio:16/7;display:grid;place-content:center;text-align:center;gap:8px;padding:24px}
+.map-embed{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);aspect-ratio:16/7;
+  display:grid;place-content:center;text-align:center;gap:8px;padding:24px}
+/* height fallback only where aspect-ratio is unsupported: pairing the two
+   makes the box derive a 640px min-content width and overflow small screens */
+@supports not (aspect-ratio: 16 / 7){.map-embed{min-height:280px}}
 .map-embed p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mortar)}
 @media (max-width:720px){.form-grid{grid-template-columns:1fr}}
 
@@ -320,6 +336,25 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
   .js .reveal{opacity:1;transform:none}
   .js .reveal.is-in{transition:none}
   .head-in,.brand img{transition:none}
+}
+
+/* ---------- print ---------- */
+@media print{
+  .js .reveal{opacity:1!important;transform:none!important}
+  .site-head{position:static}
+  .dark{background:transparent!important;color:var(--ink)!important}
+  .dark *{color:var(--ink)!important}
+  .dark .muted,.dark .annot-no,.dark .fig-l{color:var(--mortar)!important}
+  .tex::before,.cta-band::before{display:none!important}
+  .lb,.skip{display:none!important}
+  .svc-detail{grid-template-rows:1fr!important;opacity:1!important;margin-top:11px!important}
+  .svc-detail>span{visibility:visible!important}
+  .sec,.svc-sec{padding-block:26px!important}
+  .svc-sec{min-height:0!important;display:block!important}
+  .hero-cap{padding-block:18px!important}
+  figure,.svc-sec,.deflist>div,.crew>div{break-inside:avoid}
+  .filters,.form-grid button,.textlink .arw{display:none!important}
+  img{max-width:100%!important}
 }
 
 /* ---------- margin column collapse ---------- */
@@ -363,8 +398,8 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
     "@type": "GeoCircle",
     "geoMidpoint": {
       "@type": "GeoCoordinates",
-      "latitude": 42.9634,
-      "longitude": -85.6681
+      "latitude": 42.9134,
+      "longitude": -85.7051
     },
     "geoRadius": "64373"
   },
@@ -481,7 +516,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
   <div class="sheet">
     <div class="head-in">
       <a class="brand" href="index.html" aria-label="Grounded Brick &amp; Stone &mdash; home">
-        <img src="assets/logo-primary.svg" alt="Grounded Brick &amp; Stone" width="660" height="200">
+        <img src="assets/logo-primary.svg" alt="" width="660" height="200">
       </a>
       <a class="head-tel" href="tel:+16165550142">(616) 555-0142</a>
       <nav class="nav" aria-label="Primary">
@@ -493,7 +528,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
   <div class="sheet hero-cap">
     <div class="grid">
       <div class="stack-m">
@@ -521,8 +556,8 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
           <!-- Wire the action attribute below to your form handler or inbox
                service before launch. Until then submissions are handled
                client-side only and are not delivered anywhere. -->
-          <form id="estimateForm" class="form-grid" action="#" method="post"
-                enctype="multipart/form-data" novalidate data-demo="true">
+          <form id="estimateForm" class="form-grid reveal" action="#" method="post"
+                enctype="multipart/form-data" data-demo="true">
             <div class="field">
               <label for="name">Your name</label>
               <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="err-name">
@@ -543,16 +578,16 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
               <div class="sel-wrap">
                 <select id="service" name="service" required aria-describedby="err-service">
                   <option value="">Choose one</option>
-                  <option value="brick-block">Brick & block laying</option>
-                  <option value="chimney">Chimney repair & rebuild</option>
-                  <option value="tuckpointing">Tuckpointing & repointing</option>
+                  <option value="brick-block">Brick &amp; block laying</option>
+                  <option value="chimney">Chimney repair &amp; rebuild</option>
+                  <option value="tuckpointing">Tuckpointing &amp; repointing</option>
                   <option value="stone-veneer">Stone veneer</option>
                   <option value="retaining-walls">Retaining walls</option>
-                  <option value="patios">Patios & hardscape</option>
+                  <option value="patios">Patios &amp; hardscape</option>
                   <option value="unsure">Not sure &mdash; take a look</option>
                 </select>
               </div>
-              <p class="err" id="err-service">Pick the closest one, or &ldquo;not sure&rdquo;.</p>
+              <p class="err" id="err-service">Pick the closest one, or &ldquo;not sure.&rdquo;</p>
             </div>
             <div class="field f-full">
               <label for="detail">The project</label>
@@ -562,12 +597,13 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
             </div>
             <div class="field f-full">
               <label for="photos">Photos</label>
-              <input type="file" id="photos" name="photos" accept="image/*" multiple aria-describedby="photos-hint">
+              <input type="file" id="photos" name="photos" accept="image/jpeg,image/png" multiple aria-describedby="photos-hint">
+              <p class="err" id="err-photos">Up to five images, 8&nbsp;MB each.</p>
               <p class="hint" id="photos-hint">JPG or PNG, up to five files. Optional, but it usually saves a site visit.</p>
             </div>
             <div class="f-full">
               <button class="submit" type="submit">Send it over <span class="arw" aria-hidden="true">&rarr;</span></button>
-              <p class="form-status" id="formStatus" role="status"></p>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
             </div>
           </form>
         </div>
@@ -587,10 +623,10 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
       <div class="grid">
         <div class="stack-m">
           <h2 class="h2">Loose chimney or a<br>wall that has moved.</h2>
-          <p class="big-copy muted">If masonry is over a walkway, a driveway or a neighbour&rsquo;s property, do not wait for an estimate. Call and say it is urgent.</p>
+          <p class="big-copy muted">If masonry is over a walkway, a driveway or a neighbor&rsquo;s property, do not wait for an estimate. Call and say it is urgent.</p>
           <div class="body-copy muted measure stack-s">
             <p>Things that count: a chimney you can rock by hand, brick or stone that has already fallen, a crack that has opened more than a quarter inch in a season, a lintel sagging over a window, or a retaining wall that is leaning toward a structure.</p>
-            <p>We will get someone out to make it safe &mdash; take the loose material down, shore it, and fence the area &mdash; usually the same day. The permanent repair gets quoted after, when everybody can think straight.</p>
+            <p>We will get someone out, usually the same day, to take down what is loose, fence the area off and tell you straight whether it needs an engineer before anybody touches it. The permanent repair gets quoted after, when everybody can think straight.</p>
           </div>
           <p><a class="textlink" href="tel:+16165550142">(616) 555-0142 <span class="arw" aria-hidden="true">&rarr;</span></a></p>
         </div>
@@ -610,7 +646,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
       <div class="grid">
         <div class="stack-l">
           <h2 class="sr-only">Shop, hours and season</h2>
-          <dl class="deflist">
+          <dl class="deflist reveal">
             <div>
               <dt>Shop</dt>
               <dd>2214 Buchanan Ave SW<br>Grand Rapids, MI 49507<br>
@@ -619,7 +655,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
             <div>
               <dt>Hours</dt>
               <dd>Monday to Friday, 7:00 a.m. to 5:00 p.m.<br>Saturday, 8:00 a.m. to noon<br>Sunday closed<br>
-                <span class="muted">Emergency line is answered seven days.</span></dd>
+                <span class="muted">Emergency calls answered seven days on the same number.</span></dd>
             </div>
             <div>
               <dt>Email</dt>
@@ -648,6 +684,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
     </div>
   </section>
 </main>
+
 <footer class="site-foot">
   <div class="sheet">
     <div class="foot-grid">
@@ -666,7 +703,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
           <li>Monday&ndash;Friday, 7&ndash;5</li>
           <li>Saturday, 8&ndash;12</li>
           <li>Sunday closed</li>
-          <li class="muted">Emergency line answered daily</li>
+          <li class="muted">Emergency calls answered daily</li>
         </ul>
       </section>
       <section>
@@ -691,8 +728,8 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
     </div>
     <div class="foot-note">
       <p>&copy; 2026 Grounded Brick &amp; Stone</p>
-      <p>MI Residential Builder Lic. 2102-198744</p>
-      <p>Fully insured &middot; $2M general liability</p>
+      <p>MI M&amp;A Contractor Lic. 2102-198744</p>
+      <p>$2M general liability &middot; certificate on request</p>
       <p>Serving Grand Rapids and West Michigan within 40 miles</p>
     </div>
   </div>
@@ -723,7 +760,24 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
 (function(){
   var form = document.getElementById('estimateForm');
   if (!form) return;
+  // only suppress native validation once we know JS can take over
+  form.setAttribute('novalidate', '');
   var status = document.getElementById('formStatus');
+  var photos = document.getElementById('photos');
+  var MAX_FILES = 5, MAX_BYTES = 8 * 1024 * 1024;
+  function photosOk(){
+    if (!photos || !photos.files) return true;
+    if (photos.files.length > MAX_FILES) return false;
+    for (var i = 0; i < photos.files.length; i++) {
+      if (photos.files[i].size > MAX_BYTES) return false;
+    }
+    return true;
+  }
+  if (photos) {
+    photos.addEventListener('change', function(){
+      document.getElementById('err-photos').classList.toggle('is-shown', !photosOk());
+    });
+  }
   var checks = [
     { id: 'name', test: function(v){ return v.trim().length > 1; } },
     { id: 'phone', test: function(v){ return v.replace(/[^0-9]/g, '').length >= 10; } },
@@ -739,28 +793,38 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
       if (c.test(el.value)) {
         document.getElementById('err-' + c.id).classList.remove('is-shown');
         el.setAttribute('aria-invalid', 'false');
+        if (!document.querySelector('.err.is-shown')) status.textContent = '';
       }
     });
   });
   form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var firstBad = null;
+    var firstBad = null, bad = 0;
     checks.forEach(function(c){
       var el = document.getElementById(c.id);
       var err = document.getElementById('err-' + c.id);
       var ok = c.test(el.value);
       err.classList.toggle('is-shown', !ok);
       el.setAttribute('aria-invalid', ok ? 'false' : 'true');
-      if (!ok && !firstBad) firstBad = el;
+      if (!ok) { bad++; if (!firstBad) firstBad = el; }
     });
+    var pOk = photosOk();
+    document.getElementById('err-photos').classList.toggle('is-shown', !pOk);
+    if (!pOk) { bad++; if (!firstBad) firstBad = photos; }
+
     if (firstBad) {
-      status.classList.remove('is-shown');
+      e.preventDefault();
+      status.textContent = bad + (bad === 1 ? ' field needs' : ' fields need') + ' your attention.';
       firstBad.focus();
       return;
     }
-    status.textContent = 'Thanks \u2014 that came through. We read these twice a day and will call you back within one business day. If it is urgent, call the shop at (616) 555-0142.';
-    status.classList.add('is-shown');
-    form.reset();
+    // Until action is wired to a real handler this form delivers nothing, so
+    // it must not claim otherwise. Remove data-demo once the action is live.
+    if (form.dataset.demo === 'true') {
+      e.preventDefault();
+      status.textContent = 'This form is not connected to an inbox yet \u2014 nothing sent from this page reaches us. Please call (616) 555-0142 or email office@groundedbrickandstone.com.';
+      return;
+    }
+    status.textContent = '';
   });
 })();
 </script>

@@ -22,7 +22,9 @@ const BIZ = {
   email: 'office@groundedbrickandstone.com',
   site: 'https://www.groundedbrickandstone.com',
   license: '2102-198744',
+  founded: 2003,
 };
+BIZ.years = new Date().getFullYear() - BIZ.founded;
 BIZ.nameH = BIZ.name.replace(/&/g, '&amp;');
 
 // escape a bare & so it is valid inside HTML attributes and text
@@ -41,7 +43,7 @@ const SERVICES = [
     alt: 'A mason&rsquo;s line and level set against a half-laid buff brick wall on a residential jobsite.',
     body: [
       'We lay brick and concrete block for new construction, additions, garages, and veneer replacement on houses that have lost their wall to water or settlement. Everything goes up to a line, checked plumb every third course, with the ties and weeps the code calls for.',
-      'Most homeowners call us because the wall has already failed &mdash; stepped cracking over a window, a bowed section under a leaking gutter, or brick that has spalled its faces off after forty freeze-thaw cycles. Sometimes that is a repair. Sometimes the wall has to come down and go back up.',
+      'Most homeowners call us because the wall has already failed &mdash; stepped cracking over a window, a bowed section under a leaking gutter, or brick that has spalled its faces off after forty winters. Sometimes that is a repair. Sometimes the wall has to come down and go back up.',
       'We start by pulling a few brick to see what is behind them, because the backup wall and the flashing decide the job. Then you get a written scope with a brick sample laid up on site so you can look at it in daylight before we order a truckload.',
     ],
   },
@@ -56,7 +58,7 @@ const SERVICES = [
     body: [
       'Chimneys fail from the top down. The crown cracks, water gets into the masonry, and eight winters later the top four feet are loose enough to move by hand. We rebuild from the last sound course up, pour a proper overhanging crown with a drip edge, and reset the counterflashing into a cut reglet instead of caulking it to the shingles.',
       'Call us if you see mortar chips in the firebox, rust stains on the crown, daylight in a joint, or a chimney that has started to lean away from the house. If you are having the roof done, that is the right week to have the chimney looked at.',
-      'We set staging rather than working off a ladder, tarp the roof, and salvage the original corbel courses wherever the brick will survive being cleaned. Stainless liners get installed to the manufacturer&rsquo;s listing and we leave you the paperwork.',
+      'We set scaffold rather than working off a ladder, tarp the roof, and salvage the original corbel courses wherever the brick will survive being cleaned. Stainless liners get installed to the manufacturer&rsquo;s listing and we leave you the paperwork.',
     ],
   },
   {
@@ -68,9 +70,9 @@ const SERVICES = [
     img: 'service-03.jpg',
     alt: 'Close-up of a raked mortar joint between buff bricks, freshly repointed and struck flush.',
     body: [
-      'Repointing means cutting the failed mortar out to twice the joint width and packing new mortar back in tight. Skim a little mortar over a soft joint and it will let go inside two years, which is most of what we get called to redo.',
-      'You need it when you can rake a joint out with a key, when sand collects on the sill below a wall, or when the interior plaster on an outside wall keeps going damp. On a house built before about 1930 it is not optional maintenance &mdash; those walls were laid in soft lime mortar and they are meant to be repointed every few generations.',
-      'We match the mortar to the wall, not to the bag: colour, sand grain, and joint profile, with a lime mix on soft historic brick so the mortar stays weaker than the masonry. Hand chisels go on the delicate elevations. Grinders only where the joints are wide and regular enough to take one.',
+      'Repointing means cutting the failed mortar out to two or two and a half times the joint width and packing new mortar back in tight. Skim a little mortar over a soft joint and it will let go inside two years, which is most of what we get called to redo.',
+      'You need it when you can rake a joint out with a key, when sand collects on the sill below a wall, or when the interior plaster on an outside wall keeps going damp. On a house built before about 1930 it is usually not optional maintenance &mdash; those walls were often laid in soft lime mortar and are meant to be repointed every few generations. We test the existing mortar rather than assume, because plenty of early-century walls went up in portland mixes.',
+      'We match the mortar to the wall, not to the bag: color, sand grain, and joint profile, with a lime mix on soft historic brick so the mortar stays weaker than the masonry. Hand chisels go on the delicate elevations. Grinders only where the joints are wide and regular enough to take one.',
     ],
   },
   {
@@ -84,7 +86,7 @@ const SERVICES = [
     body: [
       'We set both full-bed stone and thin veneer, natural and manufactured, on houses, porch columns, exposed foundation walls, chimneys, and interior fireplace surrounds. The stone is the easy part. The lath, the drainage plane, and the flashing behind it are what keep the wall dry.',
       'Homeowners usually come to us either to cover a tired foundation or to break up a wide elevation that reads as one flat plane of siding. Both work well, as long as the detail where the stone stops is thought through instead of trimmed out later.',
-      'We dry-lay every elevation on the ground first, sort for size and colour, and cut the pieces to fit rather than filling gaps with mortar. Corners get real return stones. Joints get struck to the profile you picked, and we do not leave a smear of mortar across the faces.',
+      'We dry-lay every elevation on the ground first, sort for size and color, and cut the pieces to fit rather than filling gaps with mortar. Corners get real return stones. Joints get struck to the profile you picked, and we do not leave a smear of mortar across the faces.',
     ],
   },
   {
@@ -119,7 +121,7 @@ const SERVICES = [
 
 const GALLERY = [
   { f: 'gallery-01.jpg', cat: 'brick', t: 'Garage rebuild, running bond', loc: 'Eastown', y: '2025', alt: 'Buff brick garage wall rebuilt in running bond with a stone cap and pillars.' },
-  { f: 'gallery-02.jpg', cat: 'chimney', t: 'Chimney rebuilt above the roofline', loc: 'Heritage Hill', y: '2025', alt: 'A rebuilt red brick chimney with a new poured crown seen against a grey sky.' },
+  { f: 'gallery-02.jpg', cat: 'chimney', t: 'Chimney rebuilt above the roofline', loc: 'Heritage Hill', y: '2025', alt: 'A rebuilt red brick chimney with a new poured crown seen against a gray sky.' },
   { f: 'gallery-03.jpg', cat: 'patio', t: 'Paver walk and front steps', loc: 'Ada', y: '2025', alt: 'A curving paver walkway running through a lawn to a front entry.' },
   { f: 'gallery-04.jpg', cat: 'stone', t: 'Full-bed limestone elevation', loc: 'Forest Hills', y: '2024', alt: 'A house front faced in coursed limestone veneer with a brick arch over the door.' },
   { f: 'gallery-05.jpg', cat: 'wall', t: 'Terraced retaining wall', loc: 'Cascade Twp.', y: '2024', alt: 'A two-tier stone retaining wall holding a planted bed beside a driveway.' },
@@ -158,8 +160,8 @@ const CSS = `
   --ink:#1C1917;
   --mortar:#6B6560;
   --brick:#8B3A2B;
-  --rule:rgba(107,101,96,.55);
-  --rule-soft:rgba(107,101,96,.28);
+  --rule:rgba(107,101,96,.8);
+  --rule-soft:rgba(107,101,96,.34);
   --rule-dark:rgba(250,248,245,.24);
   --serif:"Iowan Old Style","Sitka Text",Charter,"Bitstream Charter","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"Noto Sans",sans-serif;
@@ -167,9 +169,10 @@ const CSS = `
   --padx:clamp(20px,5vw,48px);
   --gut:clamp(24px,4vw,64px);
   --secy:clamp(76px,11vw,180px);
+  --scrollpad:96px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--scrollpad)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
   margin:0;background:var(--paper);color:var(--ink);
@@ -180,6 +183,7 @@ img,svg,picture{display:block;max-width:100%}
 img{height:auto;background:#EDE8E1}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:-.018em;margin:0;line-height:1.08}
 p{margin:0}
+figure,blockquote,dl,dd,fieldset{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 a{color:var(--brick);text-decoration-thickness:1px;text-underline-offset:.24em}
 a:hover{text-decoration-thickness:1px;color:var(--ink)}
@@ -193,6 +197,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
 .grid>.margin-col{grid-column:1}
 .measure{max-width:62ch}
 .sec{padding-block:var(--secy)}
+@media (min-width:1024px){:root{--secy:clamp(140px,11vw,180px)}}
 .sec-tight{padding-block:clamp(56px,7vw,110px)}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:var(--padx);top:10px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 16px}
@@ -260,12 +265,13 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
 .textlink:hover .arw{transform:translateX(7px)}
 .dark .textlink{color:var(--paper);border-bottom-color:rgba(250,248,245,.5)}
 .dark .textlink:hover{border-bottom-color:var(--paper)}
-.smalllink{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mortar);text-decoration:none;
+.smalllink{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brick);text-decoration:none;
   display:inline-flex;gap:.7em;align-items:center;padding-block:7px}
 .smalllink:hover{color:var(--ink)}
 
 /* ---------- hero ---------- */
-.hero-img img{width:100%}
+.hero-img img{width:100%;aspect-ratio:12/7}
+@media (max-width:767px){.hero-img img{aspect-ratio:3/4}}
 .hero-cap{padding-top:clamp(34px,5vw,64px);padding-bottom:clamp(50px,8vw,110px)}
 .hero-cap .display{margin-bottom:clamp(20px,2.6vw,30px)}
 
@@ -279,12 +285,17 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
 .svc-arw{color:var(--mortar);transition:transform .28s ease;font-size:1.1rem}
 .svc-detail{grid-column:2;display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;
   transition:grid-template-rows .34s ease,opacity .34s ease,margin-top .34s ease}
-.svc-detail>span{overflow:hidden;font-size:15px;line-height:1.6;color:var(--mortar);max-width:60ch;display:block}
-.svc-link:hover,.svc-link:focus-visible{color:var(--ink)}
-.svc-link:hover .svc-detail,.svc-link:focus-visible .svc-detail{grid-template-rows:1fr;opacity:1;margin-top:11px}
+.svc-detail>span{overflow:hidden;visibility:hidden;font-size:15px;line-height:1.6;color:var(--mortar);max-width:60ch;display:block}
+.svc-link:hover{color:var(--ink)}
+.svc-link:focus-visible{color:var(--ink)}
+.svc-link:hover .svc-detail{grid-template-rows:1fr;opacity:1;margin-top:11px}
+.svc-link:focus-visible .svc-detail{grid-template-rows:1fr;opacity:1;margin-top:11px}
+.svc-link:hover .svc-detail>span{visibility:visible}
+.svc-link:focus-visible .svc-detail>span{visibility:visible}
 .svc-link:hover .svc-arw{transform:translateX(7px);color:var(--brick)}
 @media (hover:none){
   .svc-detail{grid-template-rows:1fr;opacity:1;margin-top:11px}
+  .svc-detail>span{visibility:visible}
 }
 @media (prefers-reduced-motion:reduce){
   .svc-detail{transition:none}
@@ -325,12 +336,13 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
   opacity:.05;pointer-events:none}
 .cta-band::before{content:"";position:absolute;inset:0;z-index:-1;
   background-image:url("assets/cta-band.jpg");background-size:cover;background-position:center;
-  opacity:.34;pointer-events:none}
+  opacity:.26;pointer-events:none}
 
 /* ---------- services page ---------- */
 .svc-sec{min-height:100vh;display:flex;align-items:center;padding-block:var(--secy)}
 .svc-sec>.sheet{width:100%}
-.svc-pair{display:grid;grid-template-columns:1.12fr 1fr;column-gap:var(--gut);align-items:start}
+.svc-pair{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:var(--gut);align-items:start}
 .svc-fig{margin-inline-start:calc(-1 * var(--padx))}
 .svc-pair.is-flip .svc-fig{margin-inline-start:0;margin-inline-end:calc(-1 * var(--padx))}
 .svc-pair.is-flip .svc-fig{order:2}
@@ -364,6 +376,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
 .lb{position:fixed;inset:0;z-index:120;background:var(--ink);display:none;
   grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(14px,2vw,26px);gap:clamp(10px,1.6vw,18px)}
 .lb.is-open{display:grid}
+.lb[hidden]{display:none!important}
 .lb-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--paper)}
 .lb-bar p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,248,245,.7)}
 .lb-stage{display:grid;place-items:center;min-height:0;min-width:0;overflow:hidden}
@@ -391,6 +404,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
   .crew img{max-width:180px}
 }
 .areas{columns:2;column-gap:var(--gut);max-width:640px}
+@media (max-width:430px){.areas{columns:1}}
 .areas li{padding-block:9px;border-bottom:1px solid var(--rule-soft);break-inside:avoid;font-size:15px}
 .deflist{border-top:1px solid var(--rule-soft)}
 .deflist>div{display:grid;grid-template-columns:minmax(150px,26%) 1fr;column-gap:var(--gut);
@@ -424,11 +438,15 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
   font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.7rem);padding:0 0 7px;cursor:pointer;
   display:inline-flex;gap:.6em;align-items:baseline}
 .submit:hover{color:var(--ink);border-bottom-color:var(--ink)}
-.form-status{margin-top:26px;font-size:15px;border-left:1px solid var(--brick);padding-left:18px;display:none}
-.form-status.is-shown{display:block}
+.form-status{margin-top:26px;font-size:15px;border-left:1px solid var(--brick);padding-left:18px}
+.form-status:empty{margin:0;padding:0;border:0}
 .err{color:var(--brick);font-size:13px;margin-top:8px;display:none}
 .err.is-shown{display:block}
-.map-embed{border:1px solid var(--rule);aspect-ratio:16/7;display:grid;place-content:center;text-align:center;gap:8px;padding:24px}
+.map-embed{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);aspect-ratio:16/7;
+  display:grid;place-content:center;text-align:center;gap:8px;padding:24px}
+/* height fallback only where aspect-ratio is unsupported: pairing the two
+   makes the box derive a 640px min-content width and overflow small screens */
+@supports not (aspect-ratio: 16 / 7){.map-embed{min-height:280px}}
 .map-embed p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mortar)}
 @media (max-width:720px){.form-grid{grid-template-columns:1fr}}
 
@@ -453,6 +471,25 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
   .js .reveal{opacity:1;transform:none}
   .js .reveal.is-in{transition:none}
   .head-in,.brand img{transition:none}
+}
+
+/* ---------- print ---------- */
+@media print{
+  .js .reveal{opacity:1!important;transform:none!important}
+  .site-head{position:static}
+  .dark{background:transparent!important;color:var(--ink)!important}
+  .dark *{color:var(--ink)!important}
+  .dark .muted,.dark .annot-no,.dark .fig-l{color:var(--mortar)!important}
+  .tex::before,.cta-band::before{display:none!important}
+  .lb,.skip{display:none!important}
+  .svc-detail{grid-template-rows:1fr!important;opacity:1!important;margin-top:11px!important}
+  .svc-detail>span{visibility:visible!important}
+  .sec,.svc-sec{padding-block:26px!important}
+  .svc-sec{min-height:0!important;display:block!important}
+  .hero-cap{padding-block:18px!important}
+  figure,.svc-sec,.deflist>div,.crew>div{break-inside:avoid}
+  .filters,.form-grid button,.textlink .arw{display:none!important}
+  img{max-width:100%!important}
 }
 
 /* ---------- margin column collapse ---------- */
@@ -501,7 +538,7 @@ function jsonld(pageUrl) {
     geo: { '@type': 'GeoCoordinates', latitude: 42.9134, longitude: -85.7051 },
     areaServed: {
       '@type': 'GeoCircle',
-      geoMidpoint: { '@type': 'GeoCoordinates', latitude: 42.9634, longitude: -85.6681 },
+      geoMidpoint: { '@type': 'GeoCoordinates', latitude: 42.9134, longitude: -85.7051 },
       geoRadius: '64373',
     },
     openingHoursSpecification: [
@@ -568,7 +605,7 @@ function header(active) {
   <div class="sheet">
     <div class="head-in">
       <a class="brand" href="index.html" aria-label="${BIZ.nameH} &mdash; home">
-        <img src="assets/logo-primary.svg" alt="${BIZ.nameH}" width="660" height="200">
+        <img src="assets/logo-primary.svg" alt="" width="660" height="200">
       </a>
       <a class="head-tel" href="tel:${BIZ.telHref}">${BIZ.tel}</a>
       <nav class="nav" aria-label="Primary">
@@ -598,7 +635,7 @@ function footer() {
           <li>Monday&ndash;Friday, 7&ndash;5</li>
           <li>Saturday, 8&ndash;12</li>
           <li>Sunday closed</li>
-          <li class="muted">Emergency line answered daily</li>
+          <li class="muted">Emergency calls answered daily</li>
         </ul>
       </section>
       <section>
@@ -618,8 +655,8 @@ ${SERVICES.map((s) => `          <li><a href="services.html#${s.id}">${s.name}</
     </div>
     <div class="foot-note">
       <p>&copy; ${new Date().getFullYear()} ${BIZ.nameH}</p>
-      <p>MI Residential Builder Lic. ${BIZ.license}</p>
-      <p>Fully insured &middot; $2M general liability</p>
+      <p>MI M&amp;A Contractor Lic. ${BIZ.license}</p>
+      <p>$2M general liability &middot; certificate on request</p>
       <p>Serving ${BIZ.city} and West ${BIZ.state} within 40 miles</p>
     </div>
   </div>
@@ -658,9 +695,10 @@ ${head(o)}
 </head>
 <body>
 ${header(o.active)}
-<main id="main">
+<main id="main" tabindex="-1">
 ${o.body}
 </main>
+${o.afterMain || ''}
 ${footer()}
 <script>${SCRIPT_BASE}${o.script || ''}
 </script>
@@ -674,7 +712,7 @@ function ruleHead(no, label, opts) {
   opts = opts || {};
   const noClass = 'annot-no' + (opts.accent ? ' is-accent' : '');
   const icon = opts.icon
-    ? `<img class="annot-icon" src="assets/icons/${opts.icon}.svg" alt="" width="18" height="18" loading="lazy">`
+    ? `<img class="annot-icon" src="assets/icons/${opts.icon}.svg" alt="" width="18" height="18"${opts.accent ? '' : ' loading="lazy"'}>`
     : '';
   return `  <div class="rulehead${opts.onDark ? ' on-dark' : ''}">
     <div class="sheet">
@@ -692,7 +730,7 @@ function estimateCTA(no) {
       <div class="grid">
         <div class="stack-l">
           <h2 class="h2">Tell us what the wall<br>is doing.</h2>
-          <p class="big-copy muted">Send a couple of photos and we will tell you straight whether it is a repair, a rebuild, or something you can leave alone another five years. Estimates are free and we do not sell over the phone.</p>
+          <p class="big-copy muted">Send a couple of photos and we will tell you straight whether it is a repair, a rebuild, or something worth watching for a season before you spend anything. Estimates are free and we do not sell over the phone.</p>
           <p><a class="textlink" href="contact.html">Request an estimate <span class="arw" aria-hidden="true">&rarr;</span></a></p>
           <p class="kicker">Or call <a href="tel:${BIZ.telHref}">${BIZ.tel}</a> &middot; Monday&ndash;Friday, 7&ndash;5</p>
         </div>
@@ -723,6 +761,7 @@ ${ruleHead('01', 'Practice')}
     <div class="sheet">
       <div class="grid">
         <div class="stack-l">
+          <h2 class="sr-only">What we do and where</h2>
           <p class="big-copy">We are a five-man masonry crew working out of a shop on ${BIZ.street.replace(/^\d+\s/, '')} in ${BIZ.city}. We lay brick and block, rebuild chimneys, cut out and repoint old mortar, set stone veneer, and build retaining walls and patios.</p>
           <div class="body-copy measure muted stack-s">
             <p>Nearly all of our work is inside forty miles of the shop, which is deliberate: it means we can get back to a job the week after we finish it if something needs looking at. We run one crew and take one project at a time, so the wall you are paying for is the wall we are standing at.</p>
@@ -762,16 +801,16 @@ ${ruleHead('03', 'Standing')}
         <h2 class="sr-only">Licensing and standing</h2>
         <div class="figs reveal">
           <div>
-            <p class="fig-n">22</p>
+            <p class="fig-n">${BIZ.years}</p>
             <p class="fig-l">Years laying brick in West ${BIZ.state}</p>
           </div>
           <div>
-            <p class="fig-n">640<span aria-hidden="true">+</span></p>
-            <p class="fig-l">Projects completed since 2003</p>
+            <p class="fig-n">400<span aria-hidden="true">+</span><span class="sr-only"> or more</span></p>
+            <p class="fig-l">Projects completed since ${BIZ.founded}</p>
           </div>
           <div>
             <p class="fig-n is-text">Licensed<br>&amp; insured</p>
-            <p class="fig-l">MI Lic. ${BIZ.license} &middot; $2M liability</p>
+            <p class="fig-l">MI M&amp;A Lic. ${BIZ.license} &middot; $2M liability</p>
           </div>
           <div>
             <p class="fig-n">40<span class="fig-unit"> mi</span></p>
@@ -788,42 +827,48 @@ ${ruleHead('04', 'Recent work')}
     <div class="proj-stack">
           <figure class="proj reveal">
             <img class="proj-img" src="assets/gallery-02.jpg" width="1600" height="1200" loading="lazy" decoding="async"
-                 alt="A red brick chimney rebuilt above the roofline with a new poured crown and stepped counterflashing.">
-            <div class="sheet">
-              <div class="grid">
-                <figcaption>
+                 alt="A rebuilt red brick chimney with a new poured crown seen against a gray sky.">
+            <figcaption>
+              <div class="sheet">
+                <div class="grid">
+                  <div>
                   <h3 class="h3">Chimney rebuilt above the roofline</h3>
                   <p class="muted measure">Forty-two courses came down to sound brick. New crown poured with a drip edge, counterflashing cut into a reglet, stainless liner to the appliance. The original corbel detail was salvaged and reset.</p>
                   <p class="proj-meta"><span>Heritage Hill</span><span>2025</span><span>Rebuild &amp; reline</span></p>
-                </figcaption>
+                  </div>
+                </div>
               </div>
-            </div>
+            </figcaption>
           </figure>
           <figure class="proj reveal">
             <img class="proj-img" src="assets/gallery-04.jpg" width="1600" height="1200" loading="lazy" decoding="async"
-                 alt="A house elevation faced in coursed limestone veneer with a brick arch over the front door.">
-            <div class="sheet">
-              <div class="grid">
-                <figcaption>
-                  <h3 class="h3">Full-bed limestone elevation and porch columns</h3>
-                  <p class="muted measure">Every course dry-laid on the driveway first and sorted for size before a stone went on the wall. Real return stones at the corners, no mitred cuts. Drainage plane and weeps behind the whole elevation.</p>
+                 alt="A house front faced in coursed limestone veneer with a brick arch over the door.">
+            <figcaption>
+              <div class="sheet">
+                <div class="grid">
+                  <div>
+                  <h3 class="h3">Full-bed limestone elevation</h3>
+                  <p class="muted measure">Every course dry-laid on the driveway first and sorted for size before a stone went on the wall. Real return stones at the corners, no mitered cuts. Drainage plane and weeps behind the whole elevation.</p>
                   <p class="proj-meta"><span>Forest Hills</span><span>2024</span><span>Stone veneer</span></p>
-                </figcaption>
+                  </div>
+                </div>
               </div>
-            </div>
+            </figcaption>
           </figure>
           <figure class="proj reveal">
             <img class="proj-img" src="assets/gallery-05.jpg" width="1600" height="1200" loading="lazy" decoding="async"
-                 alt="A two-tier stone retaining wall holding a planted bed above a mown lawn.">
-            <div class="sheet">
-              <div class="grid">
-                <figcaption>
+                 alt="A two-tier stone retaining wall holding a planted bed beside a driveway.">
+            <figcaption>
+              <div class="sheet">
+                <div class="grid">
+                  <div>
                   <h3 class="h3">Terraced retaining wall, engineered</h3>
                   <p class="muted measure">Six-foot grade change taken in two walls instead of one, stamped by an engineer. Geogrid every third course, clean stone backfill, drain tile daylighted to the ditch. The yard above it is usable now.</p>
-                  <p class="proj-meta"><span>Cascade Township</span><span>2024</span><span>Retaining wall</span></p>
-                </figcaption>
+                  <p class="proj-meta"><span>Cascade Twp.</span><span>2024</span><span>Retaining wall</span></p>
+                  </div>
+                </div>
               </div>
-            </div>
+            </figcaption>
           </figure>
       <div class="sheet">
         <div class="grid">
@@ -863,18 +908,18 @@ const servicesBody = `  <div class="sheet hero-cap">
 
 ${SERVICES.map((s, i) => {
     const flip = i % 2 === 1;
-    return `${ruleHead(s.n, s.name.replace(/&amp;/g, '&'), { icon: s.icon, accent: i === 0 })}
+    return `${ruleHead(s.n, s.name, { icon: s.icon, accent: i === 0 })}
   <section class="svc-sec" id="${s.id}">
     <div class="sheet">
       <div class="grid">
         <div class="svc-pair${flip ? ' is-flip' : ''} reveal">
           <figure class="svc-fig">
-            <img src="assets/${s.img}" width="1200" height="900" loading="lazy" decoding="async" alt="${s.alt}">
-            <figcaption>${s.name} &middot; ${BIZ.city} and West ${BIZ.state}</figcaption>
+            <img src="assets/${s.img}" width="1200" height="900"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" alt="${s.alt}">
+            <figcaption>Fig. ${s.n} &middot; ${s.name}</figcaption>
           </figure>
           <div class="stack-m">
             <h2 class="h2">${s.name}</h2>
-            <div class="body-copy muted stack-s" style="max-width:52ch">
+            <div class="body-copy muted stack-s measure">
 ${s.body.map((p) => `              <p>${p}</p>`).join('\n')}
             </div>
             <p><a class="smalllink" href="contact.html">Ask about ${s.name.replace(/&amp;/g, 'and').toLowerCase()} <span aria-hidden="true">&rarr;</span></a></p>
@@ -903,7 +948,7 @@ const workBody = `  <div class="sheet hero-cap">
     <div class="grid">
       <div>
         <h1 class="display">Our work</h1>
-        <p class="lede muted">Twelve jobs from the last three seasons, all within forty miles of the shop.</p>
+        <p class="lede muted">Twelve jobs from recent seasons, all within forty miles of the shop.</p>
       </div>
     </div>
   </div>
@@ -913,7 +958,7 @@ ${ruleHead('01', 'Filter')}
     <div class="sheet">
       <div class="grid">
         <h2 class="sr-only">Filter projects</h2>
-        <div class="filters" role="group" aria-label="Filter projects by service">
+        <div class="filters reveal" role="group" aria-label="Filter projects by service">
 ${FILTERS.map(
     (f, i) =>
       `          <button class="filter" type="button" data-filter="${f.k}" aria-pressed="${i === 0 ? 'true' : 'false'}">${f.label}</button>`
@@ -928,10 +973,11 @@ ${ruleHead('02', 'Gallery', { accent: true })}
   <section class="sec">
     <div class="sheet">
       <h2 class="sr-only">Project gallery</h2>
-      <div class="masonry" id="masonry">
+      <div class="masonry reveal" id="masonry">
 ${GALLERY.map(
     (g, i) => `          <figure class="mitem" data-cat="${g.cat}">
-            <button type="button" data-index="${i}" aria-label="Open larger image: ${g.t}, ${g.loc}, ${g.y}">
+            <button type="button" data-index="${i}">
+              <span class="sr-only">Open larger image: </span>
               <img src="assets/${g.f}" width="1600" height="1200" loading="lazy" decoding="async" alt="${g.alt}">
             </button>
             <figcaption class="mcap"><b>${g.t}</b><span>${g.loc} &middot; ${g.y}</span></figcaption>
@@ -943,7 +989,9 @@ ${GALLERY.map(
 
 ${estimateCTA('03')}
 
-<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Project image viewer" hidden>
+`;
+
+const workLightbox = `<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Project image viewer" hidden>
   <div class="lb-bar">
     <p id="lbCount">1 of 12</p>
     <button class="lb-btn" type="button" id="lbClose">Close <span aria-hidden="true">&times;</span></button>
@@ -956,13 +1004,15 @@ ${estimateCTA('03')}
       <button class="lb-btn" type="button" id="lbNext">Next <span aria-hidden="true">&rarr;</span></button>
     </div>
   </div>
-</div>`;
+</div>
+`;
 
 const workScript = `
 (function(){
   var DATA = ${JSON.stringify(
     GALLERY.map((g) => ({ f: 'assets/' + g.f, t: g.t, m: g.loc + ' · ' + g.y, a: g.alt.replace(/&rsquo;/g, '’') }))
   )};
+  var resync = null;
   var items = Array.prototype.slice.call(document.querySelectorAll('.mitem'));
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter'));
   var count = document.getElementById('galleryCount');
@@ -981,12 +1031,22 @@ const workScript = `
     var label = key === 'all' ? 'all ' + visible.length + ' projects'
       : visible.length + (visible.length === 1 ? ' project' : ' projects');
     count.textContent = 'Showing ' + label + '.';
+    if (resync) resync();
   }
   buttons.forEach(function(b){
     b.addEventListener('click', function(){ applyFilter(b.getAttribute('data-filter')); });
   });
 
   var lb = document.getElementById('lightbox');
+  if (!lb) return;
+  var shell = [document.querySelector('.site-head'), document.getElementById('main'),
+               document.querySelector('.site-foot')];
+  function setInert(on){
+    shell.forEach(function(el){
+      if (!el) return;
+      if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+    });
+  }
   var lbImg = document.getElementById('lbImg');
   var lbTitle = document.getElementById('lbTitle');
   var lbMeta = document.getElementById('lbMeta');
@@ -1004,15 +1064,19 @@ const workScript = `
     lbMeta.textContent = d.m;
     lbCount.textContent = (pos + 1) + ' of ' + order.length;
   }
-  function open(index){
-    order = visible.map(function(it){
+  function currentOrder(){
+    return visible.map(function(it){
       return parseInt(it.querySelector('button').getAttribute('data-index'), 10);
     });
+  }
+  function open(index){
+    order = currentOrder();
     var at = order.indexOf(index);
     if (at < 0) return;
     lastFocus = document.activeElement;
     lb.hidden = false;
     lb.classList.add('is-open');
+    setInert(true);
     document.body.style.overflow = 'hidden';
     show(at);
     document.getElementById('lbClose').focus();
@@ -1020,10 +1084,23 @@ const workScript = `
   function close(){
     lb.classList.remove('is-open');
     lb.hidden = true;
+    setInert(false);
     document.body.style.overflow = '';
     lbImg.removeAttribute('src');
-    if (lastFocus) lastFocus.focus();
+    if (lastFocus && lastFocus.offsetParent) lastFocus.focus();
+    else {
+      var f = document.querySelector('.filter[aria-pressed="true"]');
+      if (f) f.focus();
+    }
   }
+  // keep the open dialog in step with the gallery behind it
+  resync = function(){
+    if (lb.hidden) return;
+    var currentIdx = order[pos];
+    order = currentOrder();
+    var at = order.indexOf(currentIdx);
+    if (at < 0) close(); else show(at);
+  };
   items.forEach(function(it){
     it.querySelector('button').addEventListener('click', function(){
       open(parseInt(this.getAttribute('data-index'), 10));
@@ -1054,16 +1131,16 @@ const CREW = [
   {
     img: 'avatar-01.jpg',
     name: 'Marcus Webb',
-    role: 'Owner &middot; 22 years',
+    role: 'Owner &middot; ' + BIZ.years + ' years',
     alt: 'Portrait of Marcus Webb in a hard hat and work overalls on a jobsite.',
-    bio: 'Started as a hod carrier in 2003 and took over the shop in 2011. Runs the estimates and is on site for the first day of every job. Certified for historic repointing through the ' + BIZ.state + ' Historic Preservation Network.',
+    bio: 'Started as a hod carrier in 2003 and took over the shop in 2011. Runs the estimates and is on site for the first day of every job. Does the historic repointing himself on anything laid before the war.',
   },
   {
     img: 'avatar-02.jpg',
     name: 'Tony Alvarez',
     role: 'Foreman &middot; 14 years',
     alt: 'Portrait of Tony Alvarez with arms folded in front of a stone wall.',
-    bio: 'Runs the wall. Journeyman bricklayer, third generation, and the reason our chimney work looks like the original. OSHA 30 and the one who will not let anybody skip the staging.',
+    bio: 'Runs the wall. Journeyman bricklayer, third generation, and the reason our chimney work looks like the original. OSHA 30 and the one who will not let anybody work off a ladder to save an hour.',
   },
   {
     img: 'avatar-03.jpg',
@@ -1118,7 +1195,7 @@ ${ruleHead('02', 'Service area')}
         <div class="stack-l">
           <h2 class="sr-only">Service area</h2>
           <p class="big-copy">We work within about forty miles of ${BIZ.city}. Past that the drive costs you money and costs us the ability to come back quickly.</p>
-          <ul class="areas">
+          <ul class="areas reveal">
 ${NEIGHBORHOODS.map((n) => `            <li>${n}</li>`).join('\n')}
           </ul>
           <p class="body-copy muted measure">Not on the list? Call anyway. If you are a little outside the radius and the job is big enough to be worth setting up for, we will tell you honestly whether it makes sense.</p>
@@ -1131,11 +1208,11 @@ ${ruleHead('03', 'Credentials', { accent: true })}
   <section class="sec">
     <div class="sheet">
       <div class="grid">
-        <h2 class="sr-only">Licence, insurance and training</h2>
+        <h2 class="sr-only">License, insurance and training</h2>
         <dl class="deflist reveal">
           <div>
-            <dt>Licence</dt>
-            <dd>${BIZ.state} Residential Builder &amp; Maintenance and Alteration Contractor, licence ${BIZ.license}. Masonry and concrete classifications. Current and verifiable through the ${BIZ.state} Department of Licensing and Regulatory Affairs.</dd>
+            <dt>License</dt>
+            <dd>${BIZ.state} Maintenance &amp; Alteration Contractor, license ${BIZ.license}, carrying the masonry and concrete classifications. Current and verifiable through the ${BIZ.state} Department of Licensing and Regulatory Affairs &mdash; look it up before you hire anybody, us included.</dd>
           </div>
           <div>
             <dt>Insurance</dt>
@@ -1143,7 +1220,7 @@ ${ruleHead('03', 'Credentials', { accent: true })}
           </div>
           <div>
             <dt>Permits</dt>
-            <dd>We pull the permits for structural work, chimney rebuilds and walls over four feet, and we schedule the inspections. That cost is in the estimate, not added later.</dd>
+            <dd>We pull the permits for structural work, chimney rebuilds and walls over four feet, and we schedule the inspections. Permit fees are itemized in the estimate so you can see what the municipality charges and what we charge.</dd>
           </div>
           <div>
             <dt>Training</dt>
@@ -1167,7 +1244,7 @@ ${ruleHead('04', 'Standards')}
           <div class="body-copy muted measure stack-s">
             <p>Masonry is a dirty trade and there is no way around that. What we can control is how much of it ends up on your grass and how long it stays there.</p>
             <p>Drives and walks get plywood before the mixer goes on them. Beds and shrubs under a work elevation get tarped and staked, not just covered. Cut stations sit on tarps with wet-cutting for anything that makes silica dust, which is the crew&rsquo;s lungs as much as your windows.</p>
-            <p>The site gets swept and the debris gets picked up at the end of every day, not at the end of the job &mdash; you should be able to use your driveway on a Wednesday night. Skips are placed where you tell us to place them. Final clean-down uses the mildest thing that will work, starting with water and a brush, because acid washing is what makes new brick look chalky in three years.</p>
+            <p>The site gets swept and the debris gets picked up at the end of every day, not at the end of the job &mdash; you should be able to use your driveway on a Wednesday night. Dumpsters go where you tell us to put them. Final clean-down uses the mildest thing that will work, starting with water and a brush, because acid washing is what makes new brick look chalky in three years.</p>
             <p>Nothing gets thrown off a roof. Ever.</p>
           </div>
         </div>
@@ -1199,8 +1276,8 @@ ${ruleHead('01', 'Estimate request')}
           <!-- Wire the action attribute below to your form handler or inbox
                service before launch. Until then submissions are handled
                client-side only and are not delivered anywhere. -->
-          <form id="estimateForm" class="form-grid" action="#" method="post"
-                enctype="multipart/form-data" novalidate data-demo="true">
+          <form id="estimateForm" class="form-grid reveal" action="#" method="post"
+                enctype="multipart/form-data" data-demo="true">
             <div class="field">
               <label for="name">Your name</label>
               <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="err-name">
@@ -1221,11 +1298,11 @@ ${ruleHead('01', 'Estimate request')}
               <div class="sel-wrap">
                 <select id="service" name="service" required aria-describedby="err-service">
                   <option value="">Choose one</option>
-${SERVICES.map((s) => `                  <option value="${s.id}">${s.name.replace(/&amp;/g, '&')}</option>`).join('\n')}
+${SERVICES.map((s) => `                  <option value="${s.id}">${s.name}</option>`).join('\n')}
                   <option value="unsure">Not sure &mdash; take a look</option>
                 </select>
               </div>
-              <p class="err" id="err-service">Pick the closest one, or &ldquo;not sure&rdquo;.</p>
+              <p class="err" id="err-service">Pick the closest one, or &ldquo;not sure.&rdquo;</p>
             </div>
             <div class="field f-full">
               <label for="detail">The project</label>
@@ -1235,12 +1312,13 @@ ${SERVICES.map((s) => `                  <option value="${s.id}">${s.name.replac
             </div>
             <div class="field f-full">
               <label for="photos">Photos</label>
-              <input type="file" id="photos" name="photos" accept="image/*" multiple aria-describedby="photos-hint">
+              <input type="file" id="photos" name="photos" accept="image/jpeg,image/png" multiple aria-describedby="photos-hint">
+              <p class="err" id="err-photos">Up to five images, 8&nbsp;MB each.</p>
               <p class="hint" id="photos-hint">JPG or PNG, up to five files. Optional, but it usually saves a site visit.</p>
             </div>
             <div class="f-full">
               <button class="submit" type="submit">Send it over <span class="arw" aria-hidden="true">&rarr;</span></button>
-              <p class="form-status" id="formStatus" role="status"></p>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
             </div>
           </form>
         </div>
@@ -1254,10 +1332,10 @@ ${ruleHead('02', 'Emergencies')}
       <div class="grid">
         <div class="stack-m">
           <h2 class="h2">Loose chimney or a<br>wall that has moved.</h2>
-          <p class="big-copy muted">If masonry is over a walkway, a driveway or a neighbour&rsquo;s property, do not wait for an estimate. Call and say it is urgent.</p>
+          <p class="big-copy muted">If masonry is over a walkway, a driveway or a neighbor&rsquo;s property, do not wait for an estimate. Call and say it is urgent.</p>
           <div class="body-copy muted measure stack-s">
             <p>Things that count: a chimney you can rock by hand, brick or stone that has already fallen, a crack that has opened more than a quarter inch in a season, a lintel sagging over a window, or a retaining wall that is leaning toward a structure.</p>
-            <p>We will get someone out to make it safe &mdash; take the loose material down, shore it, and fence the area &mdash; usually the same day. The permanent repair gets quoted after, when everybody can think straight.</p>
+            <p>We will get someone out, usually the same day, to take down what is loose, fence the area off and tell you straight whether it needs an engineer before anybody touches it. The permanent repair gets quoted after, when everybody can think straight.</p>
           </div>
           <p><a class="textlink" href="tel:${BIZ.telHref}">${BIZ.tel} <span class="arw" aria-hidden="true">&rarr;</span></a></p>
         </div>
@@ -1271,7 +1349,7 @@ ${ruleHead('03', 'Shop &amp; hours')}
       <div class="grid">
         <div class="stack-l">
           <h2 class="sr-only">Shop, hours and season</h2>
-          <dl class="deflist">
+          <dl class="deflist reveal">
             <div>
               <dt>Shop</dt>
               <dd>${BIZ.street}<br>${BIZ.city}, ${BIZ.stateAbbr} ${BIZ.zip}<br>
@@ -1280,7 +1358,7 @@ ${ruleHead('03', 'Shop &amp; hours')}
             <div>
               <dt>Hours</dt>
               <dd>Monday to Friday, 7:00 a.m. to 5:00 p.m.<br>Saturday, 8:00 a.m. to noon<br>Sunday closed<br>
-                <span class="muted">Emergency line is answered seven days.</span></dd>
+                <span class="muted">Emergency calls answered seven days on the same number.</span></dd>
             </div>
             <div>
               <dt>Email</dt>
@@ -1313,7 +1391,24 @@ const contactScript = `
 (function(){
   var form = document.getElementById('estimateForm');
   if (!form) return;
+  // only suppress native validation once we know JS can take over
+  form.setAttribute('novalidate', '');
   var status = document.getElementById('formStatus');
+  var photos = document.getElementById('photos');
+  var MAX_FILES = 5, MAX_BYTES = 8 * 1024 * 1024;
+  function photosOk(){
+    if (!photos || !photos.files) return true;
+    if (photos.files.length > MAX_FILES) return false;
+    for (var i = 0; i < photos.files.length; i++) {
+      if (photos.files[i].size > MAX_BYTES) return false;
+    }
+    return true;
+  }
+  if (photos) {
+    photos.addEventListener('change', function(){
+      document.getElementById('err-photos').classList.toggle('is-shown', !photosOk());
+    });
+  }
   var checks = [
     { id: 'name', test: function(v){ return v.trim().length > 1; } },
     { id: 'phone', test: function(v){ return v.replace(/[^0-9]/g, '').length >= 10; } },
@@ -1329,28 +1424,38 @@ const contactScript = `
       if (c.test(el.value)) {
         document.getElementById('err-' + c.id).classList.remove('is-shown');
         el.setAttribute('aria-invalid', 'false');
+        if (!document.querySelector('.err.is-shown')) status.textContent = '';
       }
     });
   });
   form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var firstBad = null;
+    var firstBad = null, bad = 0;
     checks.forEach(function(c){
       var el = document.getElementById(c.id);
       var err = document.getElementById('err-' + c.id);
       var ok = c.test(el.value);
       err.classList.toggle('is-shown', !ok);
       el.setAttribute('aria-invalid', ok ? 'false' : 'true');
-      if (!ok && !firstBad) firstBad = el;
+      if (!ok) { bad++; if (!firstBad) firstBad = el; }
     });
+    var pOk = photosOk();
+    document.getElementById('err-photos').classList.toggle('is-shown', !pOk);
+    if (!pOk) { bad++; if (!firstBad) firstBad = photos; }
+
     if (firstBad) {
-      status.classList.remove('is-shown');
+      e.preventDefault();
+      status.textContent = bad + (bad === 1 ? ' field needs' : ' fields need') + ' your attention.';
       firstBad.focus();
       return;
     }
-    status.textContent = 'Thanks \\u2014 that came through. We read these twice a day and will call you back within one business day. If it is urgent, call the shop at ${BIZ.tel}.';
-    status.classList.add('is-shown');
-    form.reset();
+    // Until action is wired to a real handler this form delivers nothing, so
+    // it must not claim otherwise. Remove data-demo once the action is live.
+    if (form.dataset.demo === 'true') {
+      e.preventDefault();
+      status.textContent = 'This form is not connected to an inbox yet \\u2014 nothing sent from this page reaches us. Please call ${BIZ.tel} or email ${BIZ.email}.';
+      return;
+    }
+    status.textContent = '';
   });
 })();`;
 
@@ -1363,7 +1468,7 @@ const PAGES = [
     ogTitle: BIZ.name + ' — Brick, block and stone in ' + BIZ.city,
     desc:
       'Residential and commercial masonry in ' + BIZ.city + ', ' + BIZ.stateAbbr +
-      '. Brick and block laying, chimney rebuilds, tuckpointing, stone veneer, retaining walls and patios. Licensed, insured, 22 years.',
+      '. Brick and block laying, chimney rebuilds, tuckpointing, stone veneer, retaining walls and patios. Licensed, insured, ' + BIZ.years + ' years.',
     body: homeBody,
   },
   {
@@ -1387,6 +1492,7 @@ const PAGES = [
     ogImage: 'gallery-04.jpg',
     ogAlt: 'A house elevation faced in coursed limestone veneer.',
     body: workBody,
+    afterMain: workLightbox,
     script: workScript,
   },
   {
@@ -1395,7 +1501,7 @@ const PAGES = [
     title: 'About the Crew — ' + BIZ.name,
     desc:
       'A five-man masonry crew in ' + BIZ.city + ', ' + BIZ.stateAbbr +
-      ' since 2003. Who we are, the neighbourhoods we serve, our licence and insurance, and how we leave a site.',
+      ' since 2003. Who we are, the neighborhoods we serve, our license and insurance, and how we leave a site.',
     ogImage: 'about-wide.jpg',
     ogAlt: 'Four masons in hard hats reviewing drawings on a jobsite.',
     body: aboutBody,
@@ -1406,7 +1512,7 @@ const PAGES = [
     title: 'Contact & Estimates — ' + BIZ.name,
     desc:
       'Call ' + BIZ.tel + ' or send photos for a free masonry estimate in ' + BIZ.city + ', ' +
-      BIZ.stateAbbr + '. Shop hours, service area, and our emergency chimney and structural line.',
+      BIZ.stateAbbr + '. Shop hours, service area, and what counts as an emergency chimney or structural call.',
     ogImage: 'cta-band.jpg',
     ogAlt: 'A dark brick wall.',
     body: contactBody,

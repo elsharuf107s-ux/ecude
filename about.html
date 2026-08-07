@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About the Crew — Grounded Brick &amp; Stone</title>
-<meta name="description" content="A five-man masonry crew in Grand Rapids, MI since 2003. Who we are, the neighbourhoods we serve, our licence and insurance, and how we leave a site.">
+<meta name="description" content="A five-man masonry crew in Grand Rapids, MI since 2003. Who we are, the neighborhoods we serve, our license and insurance, and how we leave a site.">
 <link rel="canonical" href="https://www.groundedbrickandstone.com/about.html">
 <meta name="theme-color" content="#FAF8F5">
 <link rel="icon" href="assets/favicon-512.png" sizes="512x512" type="image/png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grounded Brick &amp; Stone">
 <meta property="og:title" content="About the Crew — Grounded Brick &amp; Stone">
-<meta property="og:description" content="A five-man masonry crew in Grand Rapids, MI since 2003. Who we are, the neighbourhoods we serve, our licence and insurance, and how we leave a site.">
+<meta property="og:description" content="A five-man masonry crew in Grand Rapids, MI since 2003. Who we are, the neighborhoods we serve, our license and insurance, and how we leave a site.">
 <meta property="og:url" content="https://www.groundedbrickandstone.com/about.html">
 <meta property="og:image" content="https://www.groundedbrickandstone.com/assets/about-wide.jpg">
 <meta property="og:image:alt" content="Four masons in hard hats reviewing drawings on a jobsite.">
@@ -25,8 +25,8 @@
   --ink:#1C1917;
   --mortar:#6B6560;
   --brick:#8B3A2B;
-  --rule:rgba(107,101,96,.55);
-  --rule-soft:rgba(107,101,96,.28);
+  --rule:rgba(107,101,96,.8);
+  --rule-soft:rgba(107,101,96,.34);
   --rule-dark:rgba(250,248,245,.24);
   --serif:"Iowan Old Style","Sitka Text",Charter,"Bitstream Charter","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"Noto Sans",sans-serif;
@@ -34,9 +34,10 @@
   --padx:clamp(20px,5vw,48px);
   --gut:clamp(24px,4vw,64px);
   --secy:clamp(76px,11vw,180px);
+  --scrollpad:96px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--scrollpad)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
   margin:0;background:var(--paper);color:var(--ink);
@@ -47,6 +48,7 @@ img,svg,picture{display:block;max-width:100%}
 img{height:auto;background:#EDE8E1}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:-.018em;margin:0;line-height:1.08}
 p{margin:0}
+figure,blockquote,dl,dd,fieldset{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 a{color:var(--brick);text-decoration-thickness:1px;text-underline-offset:.24em}
 a:hover{text-decoration-thickness:1px;color:var(--ink)}
@@ -60,6 +62,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
 .grid>.margin-col{grid-column:1}
 .measure{max-width:62ch}
 .sec{padding-block:var(--secy)}
+@media (min-width:1024px){:root{--secy:clamp(140px,11vw,180px)}}
 .sec-tight{padding-block:clamp(56px,7vw,110px)}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:var(--padx);top:10px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 16px}
@@ -127,12 +130,13 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
 .textlink:hover .arw{transform:translateX(7px)}
 .dark .textlink{color:var(--paper);border-bottom-color:rgba(250,248,245,.5)}
 .dark .textlink:hover{border-bottom-color:var(--paper)}
-.smalllink{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mortar);text-decoration:none;
+.smalllink{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brick);text-decoration:none;
   display:inline-flex;gap:.7em;align-items:center;padding-block:7px}
 .smalllink:hover{color:var(--ink)}
 
 /* ---------- hero ---------- */
-.hero-img img{width:100%}
+.hero-img img{width:100%;aspect-ratio:12/7}
+@media (max-width:767px){.hero-img img{aspect-ratio:3/4}}
 .hero-cap{padding-top:clamp(34px,5vw,64px);padding-bottom:clamp(50px,8vw,110px)}
 .hero-cap .display{margin-bottom:clamp(20px,2.6vw,30px)}
 
@@ -146,12 +150,17 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
 .svc-arw{color:var(--mortar);transition:transform .28s ease;font-size:1.1rem}
 .svc-detail{grid-column:2;display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;
   transition:grid-template-rows .34s ease,opacity .34s ease,margin-top .34s ease}
-.svc-detail>span{overflow:hidden;font-size:15px;line-height:1.6;color:var(--mortar);max-width:60ch;display:block}
-.svc-link:hover,.svc-link:focus-visible{color:var(--ink)}
-.svc-link:hover .svc-detail,.svc-link:focus-visible .svc-detail{grid-template-rows:1fr;opacity:1;margin-top:11px}
+.svc-detail>span{overflow:hidden;visibility:hidden;font-size:15px;line-height:1.6;color:var(--mortar);max-width:60ch;display:block}
+.svc-link:hover{color:var(--ink)}
+.svc-link:focus-visible{color:var(--ink)}
+.svc-link:hover .svc-detail{grid-template-rows:1fr;opacity:1;margin-top:11px}
+.svc-link:focus-visible .svc-detail{grid-template-rows:1fr;opacity:1;margin-top:11px}
+.svc-link:hover .svc-detail>span{visibility:visible}
+.svc-link:focus-visible .svc-detail>span{visibility:visible}
 .svc-link:hover .svc-arw{transform:translateX(7px);color:var(--brick)}
 @media (hover:none){
   .svc-detail{grid-template-rows:1fr;opacity:1;margin-top:11px}
+  .svc-detail>span{visibility:visible}
 }
 @media (prefers-reduced-motion:reduce){
   .svc-detail{transition:none}
@@ -192,12 +201,13 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
   opacity:.05;pointer-events:none}
 .cta-band::before{content:"";position:absolute;inset:0;z-index:-1;
   background-image:url("assets/cta-band.jpg");background-size:cover;background-position:center;
-  opacity:.34;pointer-events:none}
+  opacity:.26;pointer-events:none}
 
 /* ---------- services page ---------- */
 .svc-sec{min-height:100vh;display:flex;align-items:center;padding-block:var(--secy)}
 .svc-sec>.sheet{width:100%}
-.svc-pair{display:grid;grid-template-columns:1.12fr 1fr;column-gap:var(--gut);align-items:start}
+.svc-pair{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:var(--gut);align-items:start}
 .svc-fig{margin-inline-start:calc(-1 * var(--padx))}
 .svc-pair.is-flip .svc-fig{margin-inline-start:0;margin-inline-end:calc(-1 * var(--padx))}
 .svc-pair.is-flip .svc-fig{order:2}
@@ -231,6 +241,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
 .lb{position:fixed;inset:0;z-index:120;background:var(--ink);display:none;
   grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(14px,2vw,26px);gap:clamp(10px,1.6vw,18px)}
 .lb.is-open{display:grid}
+.lb[hidden]{display:none!important}
 .lb-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--paper)}
 .lb-bar p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,248,245,.7)}
 .lb-stage{display:grid;place-items:center;min-height:0;min-width:0;overflow:hidden}
@@ -258,6 +269,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
   .crew img{max-width:180px}
 }
 .areas{columns:2;column-gap:var(--gut);max-width:640px}
+@media (max-width:430px){.areas{columns:1}}
 .areas li{padding-block:9px;border-bottom:1px solid var(--rule-soft);break-inside:avoid;font-size:15px}
 .deflist{border-top:1px solid var(--rule-soft)}
 .deflist>div{display:grid;grid-template-columns:minmax(150px,26%) 1fr;column-gap:var(--gut);
@@ -291,11 +303,15 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
   font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.7rem);padding:0 0 7px;cursor:pointer;
   display:inline-flex;gap:.6em;align-items:baseline}
 .submit:hover{color:var(--ink);border-bottom-color:var(--ink)}
-.form-status{margin-top:26px;font-size:15px;border-left:1px solid var(--brick);padding-left:18px;display:none}
-.form-status.is-shown{display:block}
+.form-status{margin-top:26px;font-size:15px;border-left:1px solid var(--brick);padding-left:18px}
+.form-status:empty{margin:0;padding:0;border:0}
 .err{color:var(--brick);font-size:13px;margin-top:8px;display:none}
 .err.is-shown{display:block}
-.map-embed{border:1px solid var(--rule);aspect-ratio:16/7;display:grid;place-content:center;text-align:center;gap:8px;padding:24px}
+.map-embed{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);aspect-ratio:16/7;
+  display:grid;place-content:center;text-align:center;gap:8px;padding:24px}
+/* height fallback only where aspect-ratio is unsupported: pairing the two
+   makes the box derive a 640px min-content width and overflow small screens */
+@supports not (aspect-ratio: 16 / 7){.map-embed{min-height:280px}}
 .map-embed p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mortar)}
 @media (max-width:720px){.form-grid{grid-template-columns:1fr}}
 
@@ -320,6 +336,25 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
   .js .reveal{opacity:1;transform:none}
   .js .reveal.is-in{transition:none}
   .head-in,.brand img{transition:none}
+}
+
+/* ---------- print ---------- */
+@media print{
+  .js .reveal{opacity:1!important;transform:none!important}
+  .site-head{position:static}
+  .dark{background:transparent!important;color:var(--ink)!important}
+  .dark *{color:var(--ink)!important}
+  .dark .muted,.dark .annot-no,.dark .fig-l{color:var(--mortar)!important}
+  .tex::before,.cta-band::before{display:none!important}
+  .lb,.skip{display:none!important}
+  .svc-detail{grid-template-rows:1fr!important;opacity:1!important;margin-top:11px!important}
+  .svc-detail>span{visibility:visible!important}
+  .sec,.svc-sec{padding-block:26px!important}
+  .svc-sec{min-height:0!important;display:block!important}
+  .hero-cap{padding-block:18px!important}
+  figure,.svc-sec,.deflist>div,.crew>div{break-inside:avoid}
+  .filters,.form-grid button,.textlink .arw{display:none!important}
+  img{max-width:100%!important}
 }
 
 /* ---------- margin column collapse ---------- */
@@ -363,8 +398,8 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
     "@type": "GeoCircle",
     "geoMidpoint": {
       "@type": "GeoCoordinates",
-      "latitude": 42.9634,
-      "longitude": -85.6681
+      "latitude": 42.9134,
+      "longitude": -85.7051
     },
     "geoRadius": "64373"
   },
@@ -481,7 +516,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
   <div class="sheet">
     <div class="head-in">
       <a class="brand" href="index.html" aria-label="Grounded Brick &amp; Stone &mdash; home">
-        <img src="assets/logo-primary.svg" alt="Grounded Brick &amp; Stone" width="660" height="200">
+        <img src="assets/logo-primary.svg" alt="" width="660" height="200">
       </a>
       <a class="head-tel" href="tel:+16165550142">(616) 555-0142</a>
       <nav class="nav" aria-label="Primary">
@@ -493,7 +528,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
   <div class="sheet hero-cap">
     <div class="grid">
       <div>
@@ -520,14 +555,14 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
             <div>
               <img src="assets/avatar-01.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Portrait of Marcus Webb in a hard hat and work overalls on a jobsite.">
               <h3 class="h3">Marcus Webb</h3>
-              <p class="role">Owner &middot; 22 years</p>
-              <p class="bio">Started as a hod carrier in 2003 and took over the shop in 2011. Runs the estimates and is on site for the first day of every job. Certified for historic repointing through the Michigan Historic Preservation Network.</p>
+              <p class="role">Owner &middot; 23 years</p>
+              <p class="bio">Started as a hod carrier in 2003 and took over the shop in 2011. Runs the estimates and is on site for the first day of every job. Does the historic repointing himself on anything laid before the war.</p>
             </div>
             <div>
               <img src="assets/avatar-02.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Portrait of Tony Alvarez with arms folded in front of a stone wall.">
               <h3 class="h3">Tony Alvarez</h3>
               <p class="role">Foreman &middot; 14 years</p>
-              <p class="bio">Runs the wall. Journeyman bricklayer, third generation, and the reason our chimney work looks like the original. OSHA 30 and the one who will not let anybody skip the staging.</p>
+              <p class="bio">Runs the wall. Journeyman bricklayer, third generation, and the reason our chimney work looks like the original. OSHA 30 and the one who will not let anybody work off a ladder to save an hour.</p>
             </div>
             <div>
               <img src="assets/avatar-03.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Portrait of Ryan Kolb in a hard hat and work jacket at the edge of a site.">
@@ -560,7 +595,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
         <div class="stack-l">
           <h2 class="sr-only">Service area</h2>
           <p class="big-copy">We work within about forty miles of Grand Rapids. Past that the drive costs you money and costs us the ability to come back quickly.</p>
-          <ul class="areas">
+          <ul class="areas reveal">
             <li>Heritage Hill</li>
             <li>Eastown</li>
             <li>East Grand Rapids</li>
@@ -602,11 +637,11 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
   <section class="sec">
     <div class="sheet">
       <div class="grid">
-        <h2 class="sr-only">Licence, insurance and training</h2>
+        <h2 class="sr-only">License, insurance and training</h2>
         <dl class="deflist reveal">
           <div>
-            <dt>Licence</dt>
-            <dd>Michigan Residential Builder &amp; Maintenance and Alteration Contractor, licence 2102-198744. Masonry and concrete classifications. Current and verifiable through the Michigan Department of Licensing and Regulatory Affairs.</dd>
+            <dt>License</dt>
+            <dd>Michigan Maintenance &amp; Alteration Contractor, license 2102-198744, carrying the masonry and concrete classifications. Current and verifiable through the Michigan Department of Licensing and Regulatory Affairs &mdash; look it up before you hire anybody, us included.</dd>
           </div>
           <div>
             <dt>Insurance</dt>
@@ -614,7 +649,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
           </div>
           <div>
             <dt>Permits</dt>
-            <dd>We pull the permits for structural work, chimney rebuilds and walls over four feet, and we schedule the inspections. That cost is in the estimate, not added later.</dd>
+            <dd>We pull the permits for structural work, chimney rebuilds and walls over four feet, and we schedule the inspections. Permit fees are itemized in the estimate so you can see what the municipality charges and what we charge.</dd>
           </div>
           <div>
             <dt>Training</dt>
@@ -644,7 +679,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
           <div class="body-copy muted measure stack-s">
             <p>Masonry is a dirty trade and there is no way around that. What we can control is how much of it ends up on your grass and how long it stays there.</p>
             <p>Drives and walks get plywood before the mixer goes on them. Beds and shrubs under a work elevation get tarped and staked, not just covered. Cut stations sit on tarps with wet-cutting for anything that makes silica dust, which is the crew&rsquo;s lungs as much as your windows.</p>
-            <p>The site gets swept and the debris gets picked up at the end of every day, not at the end of the job &mdash; you should be able to use your driveway on a Wednesday night. Skips are placed where you tell us to place them. Final clean-down uses the mildest thing that will work, starting with water and a brush, because acid washing is what makes new brick look chalky in three years.</p>
+            <p>The site gets swept and the debris gets picked up at the end of every day, not at the end of the job &mdash; you should be able to use your driveway on a Wednesday night. Dumpsters go where you tell us to put them. Final clean-down uses the mildest thing that will work, starting with water and a brush, because acid washing is what makes new brick look chalky in three years.</p>
             <p>Nothing gets thrown off a roof. Ever.</p>
           </div>
         </div>
@@ -664,7 +699,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
       <div class="grid">
         <div class="stack-l">
           <h2 class="h2">Tell us what the wall<br>is doing.</h2>
-          <p class="big-copy muted">Send a couple of photos and we will tell you straight whether it is a repair, a rebuild, or something you can leave alone another five years. Estimates are free and we do not sell over the phone.</p>
+          <p class="big-copy muted">Send a couple of photos and we will tell you straight whether it is a repair, a rebuild, or something worth watching for a season before you spend anything. Estimates are free and we do not sell over the phone.</p>
           <p><a class="textlink" href="contact.html">Request an estimate <span class="arw" aria-hidden="true">&rarr;</span></a></p>
           <p class="kicker">Or call <a href="tel:+16165550142">(616) 555-0142</a> &middot; Monday&ndash;Friday, 7&ndash;5</p>
         </div>
@@ -672,6 +707,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
     </div>
   </section>
 </main>
+
 <footer class="site-foot">
   <div class="sheet">
     <div class="foot-grid">
@@ -690,7 +726,7 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
           <li>Monday&ndash;Friday, 7&ndash;5</li>
           <li>Saturday, 8&ndash;12</li>
           <li>Sunday closed</li>
-          <li class="muted">Emergency line answered daily</li>
+          <li class="muted">Emergency calls answered daily</li>
         </ul>
       </section>
       <section>
@@ -715,8 +751,8 @@ a:hover{text-decoration-thickness:1px;color:var(--ink)}
     </div>
     <div class="foot-note">
       <p>&copy; 2026 Grounded Brick &amp; Stone</p>
-      <p>MI Residential Builder Lic. 2102-198744</p>
-      <p>Fully insured &middot; $2M general liability</p>
+      <p>MI M&amp;A Contractor Lic. 2102-198744</p>
+      <p>$2M general liability &middot; certificate on request</p>
       <p>Serving Grand Rapids and West Michigan within 40 miles</p>
     </div>
   </div>
